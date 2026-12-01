@@ -111,6 +111,28 @@ def has_power(mean: str, sd: str, n: int, window: int = 10) -> bool:
             return True
     return False
 
+def min_sum_of_squares(total: int, n: int) -> int:
+    """Least sum of squares for n integers summing to `total`.
+
+    The real-valued floor is total squared over n, reached when every value
+    equals the mean. Integers cannot do that unless n divides total, so the
+    true floor is higher: the most equal split puts r values at q + 1 and the
+    rest at q, where q, r = divmod(total, n).
+
+    Testing only against the real-valued floor admits sums of squares no
+    integer sample can produce. Six rows passed GRIMMER that way until v1.5.1,
+    all of them low-granularity measures: for "2.59 (0.36)" at n = 34 the real
+    floor is 227.76 and the integer floor is 236, and the accepted value was
+    232. A sample of thirty-four integers summing to 88 is twenty 3s and
+    fourteen 2s at its most equal, giving 236; nothing reaches 232.
+
+    This is the constraint Allard's Analytic-GRIMMER carries and the parity
+    condition alone does not. divmod floors, so a negative total is handled
+    correctly.
+    """
+    q, r = divmod(total, n)
+    return (n - r) * q * q + r * (q + 1) * (q + 1)
+
 
 def _sd_reachable(total: int, n: int, sd: str, d: int) -> bool:
     """Is this SD attainable from n integers summing to `total`?"""
@@ -119,7 +141,8 @@ def _sd_reachable(total: int, n: int, sd: str, d: int) -> bool:
     offset = total * total / n
     lo = math.ceil((value - half) ** 2 * (n - 1) + offset - 1e-9)
     hi = math.floor((value + half) ** 2 * (n - 1) + offset + 1e-9)
-    for ss in range(lo, hi + 1):
+    floor_ss = min_sum_of_squares(total, n)
+    for ss in range(max(lo, floor_ss), hi + 1):
         if (ss - total) % 2 != 0:
             continue
         var = (ss - offset) / (n - 1)
@@ -150,7 +173,9 @@ def grimmer(mean: str, sd: str, n: int) -> tuple[bool, str]:
         ss_lo = sd_lo * sd_lo * (n - 1) + offset
         ss_hi = sd_hi * sd_hi * (n - 1) + offset
 
-        for ss in range(math.ceil(ss_lo - 1e-9), math.floor(ss_hi + 1e-9) + 1):
+        floor_ss = min_sum_of_squares(total, n)
+        for ss in range(max(math.ceil(ss_lo - 1e-9), floor_ss),
+                        math.floor(ss_hi + 1e-9) + 1):
             if (ss - total) % 2 != 0:            # parity condition
                 continue
             var = (ss - offset) / (n - 1)

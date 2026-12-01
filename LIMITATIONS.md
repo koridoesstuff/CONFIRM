@@ -83,7 +83,7 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   severity scores. Excluded: 25,648 continuous, 17,195 measure type unknown, 6,015
   no sample size, 1,138 no discriminating power (n >= 10^decimals), 530 median/IQR
   rather than mean/SD, 17 likely subscale or per-item averages, 8 means outside
-  their instrument's valid range. GRIMMER reaches 413 rows: its ceiling
+  their instrument's valid range. GRIMMER reaches 461 rows: its ceiling
   depends on the dispersion as well as the sample size, so it is tested directly
   per row rather than derived from a formula.
   Coverage grows by naming more instruments with certainty and by adding tests

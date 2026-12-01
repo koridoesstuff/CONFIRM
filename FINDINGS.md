@@ -11,8 +11,10 @@ records), yielding 51,082 extracted rows from 3,236 papers with usable baseline
 tables. Of **531 checkable rows, 63 are flagged (11.9%)**, across 28 papers.
 
 GRIMMER, added in v1.1, tests the standard deviation on the same principle.
-It is checkable on 413 rows and flags 32 across 26 papers, none of which
-overlap the GRIM flags. Two fall in PMC13296589, on rows that pass GRIM:
+It is checkable on 461 rows and flags 44 across 31 papers. No row is flagged by
+both tests, since rows whose mean already fails GRIM are excluded; 7 papers
+carry flags from both, and 52 carry at least one. Two flags fall in PMC13296589,
+on rows that pass GRIM:
 SPPB in the exercise arm (n = 12, mean 8.75, SD 1.55) and GAD-7 in the
 COMBAT-ICU arm (n = 13, mean 3.77, SD 2.00). Both were confirmed by
 enumerating every achievable sum of squares within the instrument's range,
@@ -340,7 +342,9 @@ assumption in its boundary rule.
 scrutiny R package (version 1.0.0) by Lukas Jung, whose GRIMMER follows Allard's
 Analytic-GRIMMER algorithm rather than the parity condition on the sum of
 squares used here. scrutiny agrees on all 63 GRIM and all 32 GRIMMER flags,
-under both its permissive default rounding and strict half-up.
+under both its permissive default rounding and strict half-up. That comparison
+covered only the flagged rows, so it could rule out false positives and nothing
+else; the two-way comparison in v1.5.1 found six false negatives.
 
 The claim is specific to how the package was called: `items_averaged = 1`,
 `data_type = "integer"`, `sd_meaning = "sd_sample"`, with `digits_x` and
@@ -359,3 +363,60 @@ Running that comparison is what exposed the missing convention. Under scrutiny's
 default the two tie rows came back consistent while CONFIRM called them
 inconsistent, and the disagreement was the finding.
 
+
+## Changes in v1.5.1
+
+One false negative in GRIMMER, found by the first two-way comparison against an
+implementation this project did not write.
+
+**The minimum integer sum of squares was not enforced.** For n integers summing
+to a total T, the least achievable sum of squares is not T squared over n. That
+real-valued floor is reached only when every value equals the mean, which
+integers cannot do unless n divides T. The true floor puts r values at q + 1 and
+the rest at q, where q and r are the quotient and remainder of T divided by n,
+giving (n - r)q^2 + r(q + 1)^2. Testing only against the real-valued floor
+admits sums of squares no integer sample can produce, so an SD derived from one
+of them was accepted.
+
+For "2.59 (0.36)" at n = 34 in PMC13049596 the real floor is 227.76 and the
+integer floor is 236, and the accepted value was 232. Thirty-four integers
+summing to 88 are, at their most equal, twenty 3s and fourteen 2s, giving 236;
+nothing reaches 232. This is the constraint Allard's Analytic-GRIMMER carries
+and the parity condition on the sum of squares does not.
+
+Six rows had passed on that basis:
+
+| paper | variable | mean | SD | n |
+|---|---|---|---|---|
+| PMC12625285 | Parity (number) | 1.6 | 0.3 | 50 |
+| PMC12625285 | Parity (number) | 1.5 | 0.2 | 50 |
+| PMC12968357 | Sex - Charlson index | 1.5 | 0.1 | 105 |
+| PMC12968357 | Sex - Charlson index | 1.4 | 0.1 | 132 |
+| PMC13049596 | Expanded SPPB score, mean (SD) | 2.59 | 0.36 | 34 |
+| PMC13107657 | Cluster level - Parity | 3.27 | 0.36 | 196 |
+
+All six are low-granularity measures, where the two floors diverge most.
+
+The same floor governs `has_power`, which decides whether a row is checkable at
+all by asking whether any SD in the reported value's neighbourhood is
+unreachable. Tightening the floor makes more neighbouring values unreachable, so
+48 rows previously judged to have no discriminating power now have some; 6 of
+them flag and 42 pass. **GRIMMER rises from 32 of 413 (7.7%) to 44 of 461
+(9.5%), across 31 papers rather than 26.** GRIM is unchanged at 63 of 531
+(11.9%) across 28 papers, and 52 papers now carry at least one flag. No row
+moved from flagged to passing. The same constraint was added to
+`audit/reverdict2.py`, which carried the same real-valued floor.
+
+**The comparison that found it.** v1.5.0 ran the 95 flagged rows through
+scrutiny, which tests one direction only: it can rule out false positives and
+says nothing about false negatives. A false negative is the worse error, because
+a false flag gets investigated and dropped while a missed inconsistency is never
+looked at again. `audit/scrutiny_full.R` runs every row that reached a verdict
+and reports the full two-by-two. Under the matched rounding set CONFIRM and
+scrutiny now agree on all 531 GRIM rows and all 461 GRIMMER rows. Under
+scrutiny's strict half-up, six GRIM rows and one GRIMMER row disagree; those are
+the convention difference recorded in `LIMITATIONS.md`, not errors in either
+implementation.
+
+All 107 flags were re-read from the source XML by `audit/row_values4.py`, with
+no mismatches and none unlocated.

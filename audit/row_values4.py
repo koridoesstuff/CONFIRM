@@ -24,7 +24,7 @@ Each flag comes out as one of:
 
 Usage:
     python audit/verify_flags.py
-    python audit/verify_flags.py --grim results/grim_results_v14.csv
+    python audit/verify_flags.py --grim results/grim_results_v18.csv
 """
 
 from __future__ import annotations
@@ -203,9 +203,9 @@ def main() -> int:
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--grim", type=Path,
-                   default=Path("results/grim_results_v14.csv"))
+                   default=Path("results/grim_results_v18.csv"))
     p.add_argument("--grimmer", type=Path,
-                   default=Path("results/grimmer_results_v14.csv"))
+                   default=Path("results/grimmer_results_v19.csv"))
     p.add_argument("--raw", type=Path, default=Path("raw_papers"))
     p.add_argument("--show", type=int, default=25,
                    help="how many unlocated rows to list")
@@ -213,7 +213,7 @@ def main() -> int:
                    help="instead of the flagged rows, re-read this many "
                         "extracted rows drawn at random")
     p.add_argument("--data", type=Path,
-                   default=Path("results/extracted_data_v14.csv"))
+                   default=Path("results/extracted_data_v17.csv"))
     p.add_argument("--seed", type=int, default=20261122)
     args = p.parse_args()
 

@@ -90,7 +90,14 @@ def grimmer_ok(mean: str, sd: str, n: int) -> bool:
         offset = total * total / n
         lo = lo_sd * lo_sd * (n - 1) + offset
         hi = hi_sd * hi_sd * (n - 1) + offset
-        for ss in range(math.ceil(lo - 1e-9), math.floor(hi + 1e-9) + 1):
+        # Least sum of squares for n integers summing to `total`: the most
+        # equal split puts r values at q + 1 and the rest at q. Higher than
+        # the real-valued floor total^2/n, which no integer sample reaches
+        # unless n divides total.
+        q, r = divmod(total, n)
+        floor_ss = (n - r) * q * q + r * (q + 1) * (q + 1)
+        for ss in range(max(math.ceil(lo - 1e-9), floor_ss),
+                        math.floor(hi + 1e-9) + 1):
             if (ss - total) % 2:
                 continue                       # parity: x and x^2 agree mod 2
             if ss * n >= total * total:        # variance cannot be negative

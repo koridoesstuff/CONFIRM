@@ -20,8 +20,8 @@ Set NCBI_API_KEY first if you have one.
 Usage:
     python audit/smoke_test.py
     python audit/smoke_test.py --limit 20 --delay 0.5
-    python audit/smoke_test.py --grim results/grim_results_v14.csv \
-        --grimmer results/grimmer_results_v14.csv
+    python audit/smoke_test.py --grim results/grim_results_v18.csv \
+        --grimmer results/grimmer_results_v19.csv
 """
 
 from __future__ import annotations
@@ -64,9 +64,9 @@ def main() -> int:
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--grim", type=Path,
-                   default=Path("results/grim_results_v14.csv"))
+                   default=Path("results/grim_results_v18.csv"))
     p.add_argument("--grimmer", type=Path,
-                   default=Path("results/grimmer_results_v14.csv"))
+                   default=Path("results/grimmer_results_v19.csv"))
     p.add_argument("--limit", type=int, default=0,
                    help="check only the first N papers (0 = all)")
     p.add_argument("--delay", type=float, default=0.4,
