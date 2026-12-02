@@ -254,10 +254,16 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   "Parameter | Value | Parameter | Value". The extractor treats every row as a
   single label followed by one value per group, so the first panel's label is
   matched against the second panel's number. In PMC13053461 the row "Hb (g/dl)
-  | 13.96 ± 1.46 | Total Bilirubin (mg/dL) | 0.41 ± 0.19" was stored as Hb =
-  0.41 ± 0.19. In the same 300-paper sample, 44 papers (14.7%) have at least
-  one repeated column header, which is the signature of this layout; how many
-  of those reach a verdict has not been measured. Unlike the dash problem this
+  | 13.96 ± 1.46 | Total Bilirubin (mg/dL) | 0.41 ± 0.19" was stored twice,
+  once correctly and once as Hb = 0.41 ± 0.19. A census of all 9,698 papers
+  (`audit/panel_census.py`) finds the layout in 6 of the 7,712 papers with a
+  selected baseline table (0.1%), across 65 rows; 91 papers (1.2%) show the
+  weaker signature of a repeated column header alone. All 69 rows extracted
+  from those 6 papers are excluded from both tests for want of a sample size,
+  because a "Parameter | Value" header carries no group n, so the fault cannot
+  currently produce a wrong verdict. That is a property of this corpus rather
+  than a safeguard: a panel table that did carry group sizes would be scored on
+  mispaired values. Unlike the dash problem this
   has no protective classifier behind it, because the value attached to the
   label is a plausible number of the right kind — it simply belongs to a
   different variable. Any GRIM or GRIMMER verdict on such a row is meaningless
@@ -294,12 +300,12 @@ need to change to remove it. Papers are cited by PMCID where applicable.
 
 - **Verification: the arithmetic is checked against exhaustive enumeration and
   the flagged values against the source XML.** Four tests were added after
-  v1.4.1 and all pass on the v1.4.2 corpus. `audit/oracle_check.py` enumerates
+  v1.4.1 and all pass on the v1.5.1 corpus. `audit/oracle_check.py` enumerates
   every integer total for GRIM (n = 2..30) and every integer sample for GRIMMER
   (n = 3..6) and asserts that no attainable value is ever rejected: 0 false
-  flags. `audit/reverdict2.py` re-decides all 944 checked rows by inverse
+  flags. `audit/reverdict2.py` re-decides all 942 checked rows by inverse
   interval arithmetic: 0 disagreements. `audit/row_values4.py` re-reads rows from
-  the raw XML with a parser sharing no code with the extractor: all 97 flagged
+  the raw XML with a parser sharing no code with the extractor: all 107 flagged
   rows verified, 0 mismatches, 0 unlocated; and on 400 random ordinary rows, 364
   verified with 2 mismatches, both the comma case above. `audit/sanity_check.py`
   tests for values that cannot be right at all — a negative standard deviation,
@@ -311,12 +317,16 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   larger uncertainty.
   *Code:* `audit/oracle_check.py`, `audit/reverdict2.py`,
   `audit/row_values4.py`, `audit/sanity_check.py`.
-  Since v1.5.0 there is also a check by code this project did not write:
-  `audit/scrutiny_check_v2.R` runs every flagged row through the scrutiny R
-  package, a separate implementation whose GRIMMER follows Allard's
+  Since v1.5.0 there is also a check by code this project did not write.
+  `audit/scrutiny_full.R` runs every row that reached a verdict through the
+  scrutiny R package, a separate implementation whose GRIMMER follows Allard's
   Analytic-GRIMMER rather than the parity condition used here. It agrees on all
-  95 flags under both permissive and strict rounding. That check requires R and
-  is not part of the pipeline; nothing in `requirements.txt` depends on it.
+  531 GRIM and all 461 GRIMMER rows under the matched rounding convention. Run
+  in both directions rather than on the flagged rows alone, it found six rows
+  this pipeline had wrongly passed; see v1.5.1 in `FINDINGS.md`. The earlier
+  `audit/scrutiny_check_v2.R` covers only the flagged rows and so tests one
+  direction. Both require R and are not part of the pipeline; nothing in
+  `requirements.txt` depends on them.
 
 - **An audit script that guesses will accuse the pipeline falsely.** Three
   faults in `row_values2.py` each produced a mismatch report against a value the
@@ -339,12 +349,22 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   and ninety as "12 090". The number pattern does not cross the space, so it
   matches from after it and stores 090. In PMC12699672 a mean fluid LDH of
   12 090 with an SD of 18 241 is stored as a mean of 090. This is the same
-  failure as the decimal comma and invites the same treatment -- a space
-  followed by exactly three digits is a separator, anything else is two
-  separate numbers -- but it has not been counted across the corpus, and a
-  space is a weaker signal than a comma, since "5 10 (2)" is plausibly two
-  values rather than one. No flag depends on one: the affected rows found so
-  far are excluded as measure type unknown.
+  failure as the decimal comma and invites the same treatment: a space followed
+  by exactly three digits with no digit after is a separator, anything else is
+  two separate numbers. A census of all 9,698 papers (`audit/space_census.py`)
+  finds 500 cells that parse as mean/SD and carry that shape, across 57 papers,
+  of which 485 would store a different value if the run were joined; a further
+  1,415 carry it but are already refused, where repair changes nothing. The
+  competing reading is a sample size written into the cell -- "n = 13 112.2
+  (32.4)", whose mean is already read correctly and which joining would turn
+  into 13112.2 -- and that accounts for 44 of the 500. The remaining 456 have
+  no such prefix, so a repair rule would fix roughly ten cells for each one it
+  corrupted. Repair is worth doing and is not yet done. 456 is an upper bound
+  on what it would recover, since the shape cannot distinguish a thousands
+  separator from two values whose second happens to run to three digits. No
+  flag found so far depends on one -- the affected rows identified to date are
+  excluded as measure type unknown -- but that has not been checked across all
+  57 papers.
   *Code:* `NUM` in `extract_tables.py`.
 
 - **A separator missing from the publisher's own XML cannot be recovered.** In

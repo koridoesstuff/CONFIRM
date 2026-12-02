@@ -37,6 +37,11 @@ from pathlib import Path
 DIGIT_SPACE = re.compile(r"\d \d")
 SEPARATOR = re.compile(r"(?<!\d)(\d{1,3}) (\d{3})(?!\d)")
 TWONUMS = re.compile(r"\d (?:\d{1,2}(?!\d)|\d{4,})")
+# A sample size written into the cell -- "n = 13 112.2 (32.4)" -- produces the
+# same digit-space-digit run as a thousands separator, but its mean is already
+# read correctly and joining the run would store 13112.2. Only a run with no
+# such prefix is a candidate for repair.
+N_PREFIX = re.compile(r"\bn\s*[=:]?\s*$", re.IGNORECASE)
 
 
 def load_extractor(root: Path):
@@ -75,6 +80,8 @@ def main() -> int:
     papers = collections.defaultdict(set)
     examples = collections.defaultdict(list)
     changes_value = 0
+    n_prefixed = 0
+    unprefixed = 0
     parsed_cells = 0
 
     for i, path in enumerate(files, 1):
@@ -110,6 +117,12 @@ def main() -> int:
                 after = et.parse_mean_sd(repaired(text))
                 if kind == "separator" and after != now:
                     changes_value += 1
+                if kind == "separator":
+                    m = SEPARATOR.search(text)
+                    if N_PREFIX.search(text[:m.start()]):
+                        n_prefixed += 1
+                    else:
+                        unprefixed += 1
                 if len(examples[kind]) < args.show:
                     examples[kind].append((path.stem, text, now, after))
 
@@ -122,6 +135,9 @@ def main() -> int:
         print(f"  {kept[kind]:>6}  {kind:<10} across {len(papers[kind])} papers")
     print(f"  {changes_value:>6}  of the 'separator' cells would store a "
           f"different value if repaired")
+    print(f"  {n_prefixed:>6}  of the 'separator' cells carry a sample size "
+          f"before the run (already parsed correctly; repair would corrupt)")
+    print(f"  {unprefixed:>6}  have no such prefix (genuine repair candidates)")
     print()
     print("Cells with such a run that are already refused (no change either way):")
     for kind in ("separator", "twonums"):
