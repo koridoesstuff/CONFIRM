@@ -102,7 +102,7 @@ size is known, and `n < 10^decimals` so the test has discriminating power.
 Everything else is excluded with a recorded reason.
 
 **Expect a small checkable fraction — this is by design, not a malfunction.** In
-the published run only **1.0% of extracted rows were checkable** (531 of 51,082).
+the published run only **1.0% of extracted rows were checkable** (531 of 51,075).
 Baseline tables are dominated by continuous measures — age, BMI, height, weight,
 lab values — and GRIM cannot evaluate any of them, because a continuous mean is
 always arithmetically reachable. The test only applies to integer-valued measures:

@@ -7,7 +7,7 @@ Papers are cited by PMCID. Same convention as `LIMITATIONS.md`.
 ## Overview
 
 **Corpus: 9,698 papers** (the first 9,999 PMIDs of the query, less publisher-blocked
-records), yielding 51,082 extracted rows from 3,236 papers with usable baseline
+records), yielding 51,075 extracted rows from 3,233 papers with usable baseline
 tables. Of **531 checkable rows, 63 are flagged (11.9%)**, across 28 papers.
 
 GRIMMER, added in v1.1, tests the standard deviation on the same principle.
@@ -420,3 +420,60 @@ implementation.
 
 All 107 flags were re-read from the source XML by `audit/row_values4.py`, with
 no mismatches and none unlocated.
+
+## Changes in v1.5.2
+
+A parsing fault repaired, two guards added to contain what the repair exposed,
+and no flag moved.
+
+**A space used as a thousands separator is now joined.** "17 497 (1254)" stored
+497. The number pattern did not cross the space, so it matched from after it
+and the leading digits were lost. A census of all 9,698 papers
+(`audit/space_census.py`) found 500 such cells across 57 papers, of which 485
+would store a different value if joined.
+
+Two readings compete with the separator, and both are detectable. A sample size
+written into the cell -- "n = 13 112.2 (32.4)" -- is already read correctly, and
+joining would store 13112.2; 44 of the 500 are this, and an n before the run
+excludes them. Two groups fused into one cell -- "172.2 +- 9.5 168.9 +- 12.6",
+where the run "5 168" spans the boundary between one group's SD and the next
+group's mean -- is excluded because a true thousands separator never follows a
+decimal point. Against the corpus the rule repairs 420 cells and corrupts 2,
+both in PMC13074905, where a whole-number SD abuts the next group's mean and no
+decimal point marks the boundary. Those two are recorded in `LIMITATIONS.md`
+rather than guarded for: the cells are already wrong under the fused-cell fault,
+and the guard would exist for two cells in 9,698 papers.
+
+**Joining turned some refusals into wrong values, which needed two more
+guards.** "209 (162 251)" is a median with an interquartile range whose dash is
+absent from the XML; joining stored an SD of 162251, and four such rows appeared
+in PMC13148881 that had previously been refused. The test is whether the mean
+falls between the two inner numbers, which separates it from "182 626
+(175 710)", where the joined mean 182626 is not bracketed by 175 and 710.
+Separately, a number cannot carry two decimal points, so "46 650.32.3" is now
+refused rather than parsed as 32.3.
+
+The second guard also removed three papers -- PMC12816124, PMC13013139 and
+PMC13126993 -- whose only values came from columns fused together without
+separators, and which had been contributing standard deviations like 7.65162
+under labels like "AgeBMIASA I/II/III". Losing them is a correctness gain.
+
+**The corpus is 51,075 rows from 3,233 papers**, down from 51,082 and 3,236.
+GRIM is unchanged at 63 of 531 (11.9%) across 28 papers and GRIMMER at 44 of
+461 (9.5%) across 31. Suspicious shapes reported by `audit/sanity_check.py`
+fell from 14 to 13, with PMC12699672's "mean=090" among those repaired.
+
+**What the first attempt got wrong.** The decision recorded in v1.5.1 was that
+repair would cost more than it gained. That rested on the twelve examples the
+census printed, eight of which came from a single paper and all of which were
+the sample-size shape. Classifying the whole set rather than reading its first
+page reversed the conclusion: 44 of 500, not most of them. The census now
+reports the classification instead of leaving it to the examples.
+
+Verification on the new corpus: `audit/oracle_check.py` 0 false flags,
+`audit/reverdict2.py` 0 disagreements across 992 rows, `audit/row_values4.py`
+107 of 107 flags verified against the source XML with 0 mismatches,
+`audit/sanity_check.py` 0 impossible values, `audit/smoke_test.py` 52 of 52
+papers in agreement, and `audit/scrutiny_full.R` in full agreement with
+scrutiny 1.0.0 on all 531 GRIM and all 461 GRIMMER rows under the matched
+rounding convention.

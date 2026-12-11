@@ -35,7 +35,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 DIGIT_SPACE = re.compile(r"\d \d")
-SEPARATOR = re.compile(r"(?<!\d)(\d{1,3}) (\d{3})(?!\d)")
+SEPARATOR = re.compile(r"(?<![\d.])(\d{1,3}) (\d{3})(?!\d)")
 TWONUMS = re.compile(r"\d (?:\d{1,2}(?!\d)|\d{4,})")
 # A sample size written into the cell -- "n = 13 112.2 (32.4)" -- produces the
 # same digit-space-digit run as a thousands separator, but its mean is already
@@ -65,6 +65,9 @@ def main() -> int:
     p.add_argument("--raw", type=Path, default=Path("raw_papers"))
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--show", type=int, default=12)
+    p.add_argument("--dump", type=Path, default=None,
+                   help="write every unprefixed 'separator' cell to this CSV "
+                        "for inspection, instead of judging from the examples")
     args = p.parse_args()
 
     et = load_extractor(Path.cwd())
@@ -83,6 +86,7 @@ def main() -> int:
     n_prefixed = 0
     unprefixed = 0
     parsed_cells = 0
+    candidates: list[tuple[str, str, object, object]] = []
 
     for i, path in enumerate(files, 1):
         if i % 1000 == 0:
@@ -123,6 +127,8 @@ def main() -> int:
                         n_prefixed += 1
                     else:
                         unprefixed += 1
+                        candidates.append((path.stem, text, now,
+                                           et.parse_mean_sd(repaired(text))))
                 if len(examples[kind]) < args.show:
                     examples[kind].append((path.stem, text, now, after))
 
@@ -156,6 +162,17 @@ def main() -> int:
     print("Decide from the examples, not the totals. A rule is worth writing "
           "only if the 'separator' cells really are single numbers; every one "
           "that is actually two values would be corrupted by joining them.")
+    if args.dump:
+        import csv
+        with args.dump.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["pmcid", "cell", "now_mean", "now_sd",
+                        "repaired_mean", "repaired_sd"])
+            for pmcid, text, now, after in candidates:
+                w.writerow([pmcid, text,
+                            now[0] if now else "", now[1] if now else "",
+                            after[0] if after else "", after[1] if after else ""])
+        print(f"\nwrote {len(candidates)} unprefixed 'separator' cells to {args.dump}")
     return 0
 
 

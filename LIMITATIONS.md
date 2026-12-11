@@ -76,11 +76,11 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   PMC13259180 (16 rows; same variable at two timepoints), PMC13355162 (16 rows).
   *Code:* divider handling in `extract()` in `extract_tables.py`.
 
-- **GRIM reaches only 531 of 51,082 rows (1.0%).** The 11.9% flag rate rests on
+- **GRIM reaches only 531 of 51,075 rows (1.0%).** The 11.9% flag rate rests on
   that denominator. Baseline tables
   are dominated by continuous measures (age, BMI, height, weight, labs) that GRIM
   cannot evaluate by construction; the test only bites on integer instruments and
-  severity scores. Excluded: 25,648 continuous, 17,195 measure type unknown, 6,015
+  severity scores. Excluded: 25,643 continuous, 17,198 measure type unknown, 6,010
   no sample size, 1,138 no discriminating power (n >= 10^decimals), 530 median/IQR
   rather than mean/SD, 17 likely subscale or per-item averages, 8 means outside
   their instrument's valid range. GRIMMER reaches 461 rows: its ceiling
@@ -344,28 +344,40 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   to the same name.
   *Code:* `find_row()` and `flatten()` in `audit/row_values4.py`.
 
-- **A space used as a thousands separator is dropped, so the leading digits are
-  lost. Found 2026-11-27, not yet fixed.** Some journals write twelve thousand
-  and ninety as "12 090". The number pattern does not cross the space, so it
-  matches from after it and stores 090. In PMC12699672 a mean fluid LDH of
-  12 090 with an SD of 18 241 is stored as a mean of 090. This is the same
-  failure as the decimal comma and invites the same treatment: a space followed
-  by exactly three digits with no digit after is a separator, anything else is
-  two separate numbers. A census of all 9,698 papers (`audit/space_census.py`)
-  finds 500 cells that parse as mean/SD and carry that shape, across 57 papers,
-  of which 485 would store a different value if the run were joined; a further
-  1,415 carry it but are already refused, where repair changes nothing. The
-  competing reading is a sample size written into the cell -- "n = 13 112.2
-  (32.4)", whose mean is already read correctly and which joining would turn
-  into 13112.2 -- and that accounts for 44 of the 500. The remaining 456 have
-  no such prefix, so a repair rule would fix roughly ten cells for each one it
-  corrupted. Repair is worth doing and is not yet done. 456 is an upper bound
-  on what it would recover, since the shape cannot distinguish a thousands
-  separator from two values whose second happens to run to three digits. No
-  flag found so far depends on one -- the affected rows identified to date are
-  excluded as measure type unknown -- but that has not been checked across all
-  57 papers.
-  *Code:* `NUM` in `extract_tables.py`.
+- **A space used as a thousands separator was dropped, so the leading digits
+  were lost. Found 2026-11-27, fixed in v1.5.2.** Some journals write twelve
+  thousand and ninety as "12 090". The number pattern did not cross the space,
+  so it matched from after it and stored 090: in PMC12699672 a mean fluid LDH
+  of 12 090 with an SD of 18 241 was stored as a mean of 090.
+
+  A census of all 9,698 papers (`audit/space_census.py`) found 500 such cells
+  across 57 papers, of which 485 would store a different value if the run were
+  joined. Two readings compete with the separator. A sample size written into
+  the cell -- "n = 13 112.2 (32.4)" -- is already read correctly and joining
+  would store 13112.2; that accounts for 44 of the 500, and an n before the run
+  excludes them. Two groups fused into one cell -- "172.2 +- 9.5 168.9 +- 12.6",
+  where the run "5 168" spans the boundary between one group's SD and the next
+  group's mean -- is excluded because a true separator never follows a decimal
+  point.
+
+  The repair joins what remains: measured against the corpus it fixes 420 cells
+  and corrupts 2, both in PMC13074905 ("196.8 +- 42 196.9 +- 86"), where a
+  whole-number SD abuts the next group's mean and no decimal point marks the
+  boundary. Those two are left alone. The cells are already wrong under the
+  fused-cell fault below, and a guard for them would exist for two cells in
+  9,698 papers.
+
+  Joining also made some previously refused cells parseable, which needed two
+  further guards. "209 (162 251)" is a median with an interquartile range whose
+  dash is absent from the XML, not a mean with a separator in its SD; the test
+  is whether the mean falls between the two inner numbers, which separates it
+  from "182 626 (175 710)", where the joined mean 182626 is not bracketed by
+  175 and 710. And a number cannot carry two decimal points, so "46 650.32.3"
+  is refused rather than guessed at. That second guard also dropped three
+  papers whose only values came from columns fused without separators, which
+  had been producing standard deviations like 7.65162.
+  *Code:* `join_space_thousands`, `is_space_interval` and `DOUBLE_DECIMAL` in
+  `extract_tables.py`.
 
 - **A separator missing from the publisher's own XML cannot be recovered.** In
   PMC13095333 the cell for median reaction time reads "367 (336402)" in the

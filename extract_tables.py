@@ -82,6 +82,69 @@ def norm_num(s: str) -> str:
     return re.sub(rf"^[{MINUS_CHARS}]", "-", s.replace(",", ""))
 
 
+# A space used as a thousands separator: "17 497 (1254)" is one number, not
+# two, and leaving it unjoined stores 497. Two shapes must be left alone.
+#
+# A sample size written into the cell -- "n = 13 112.2 (32.4)" -- already
+# parses correctly, and joining would store 13112.2. N_PREFIX_SPACE catches it.
+#
+# Two groups fused into one cell -- "172.2 +- 9.5 168.9 +- 12.6" -- where the
+# run "5 168" spans the boundary between group one's SD and group two's mean.
+# A true separator never follows a decimal point, so the lookbehind excludes it.
+#
+# Measured over all 9,698 papers by audit/space_census.py: 420 cells repaired
+# against 2 corrupted, both in PMC13074905, where a whole-number SD abuts the
+# next group's mean ("196.8 +- 42 196.9 +- 86") and no decimal point marks the
+# boundary. Those two are recorded in LIMITATIONS.md rather than guarded for.
+SPACE_THOUSANDS = re.compile(r"(?<![\d.])(\d{1,3}) (\d{3})(?!\d)")
+N_PREFIX_SPACE = re.compile(r"\bn\s*[=:]?\s*$", re.IGNORECASE)
+
+
+def join_space_thousands(text: str) -> str:
+    """Join "17 497" into one number, leaving "n = 13 112.2" alone."""
+    out: list[str] = []
+    pos = 0
+    for m in SPACE_THOUSANDS.finditer(text):
+        out.append(text[pos:m.start()])
+        if N_PREFIX_SPACE.search(text[:m.start()]):
+            out.append(m.group(0))            # a sample size, not a separator
+        else:
+            out.append(m.group(1) + m.group(2))
+        pos = m.end()
+    out.append(text[pos:])
+    return "".join(out)
+
+
+# "209 (162 251)" is a median with an interquartile range whose dash is absent
+# from the XML, not a mean with a separator in its SD; joining stores 162251.
+# The test is whether the mean falls between the two inner numbers. In
+# "209 (162 251)" it does, so the cell is refused. In "182 626 (175 710)" the
+# mean joins to 182626, which 175 and 710 do not bracket, so that pair is
+# genuine and is kept.
+SPACE_PAIR_PARENS = re.compile(rf"\(\s*({NUM})\s+({NUM})\s*\)")
+
+# A number cannot carry two decimal points. "46 650.32.3" is malformed in the
+# publisher's own XML; refusing beats guessing which digits belong where.
+DOUBLE_DECIMAL = re.compile(r"\d\.\d+\.\d")
+
+
+def is_space_interval(text: str) -> bool:
+    """Is `a (b c)` a median with an interval rather than a mean and SD?"""
+    m = SPACE_PAIR_PARENS.search(text)
+    if not m:
+        return False
+    lead = re.findall(NUM, join_space_thousands(text[:m.start()]))
+    if not lead:
+        return False
+    try:
+        mid = float(norm_num(lead[-1]))
+        low = float(norm_num(m.group(1)))
+        high = float(norm_num(m.group(2)))
+    except ValueError:
+        return False
+    return low <= high and low <= mid <= high
+
+
 MEAN_SD_PATTERNS = (
     re.compile(rf"({NUM})\s*{PLUS_MINUS}\s*({NUM})"),               # 45.2 +- 8.1
     re.compile(rf"({NUM})\s*\(\s*(?:SD\s*[:=]?\s*)?({NUM})\s*\)", re.I),  # 45.2 (8.1)
@@ -352,6 +415,11 @@ def parse_mean_sd(text: str) -> tuple[str, str, str] | None:
     """
     if not text or "%" in text:
         return None                                    # percentages are categorical
+    if DOUBLE_DECIMAL.search(text):
+        return None                                    # malformed number
+    if is_space_interval(text):
+        return None                                    # median with an interval
+    text = join_space_thousands(text)
     if VALUE_LIST_RE.search(text):
         return None                                    # three or more values: not mean/SD
     if RANGE_TAIL_RE.search(text):
