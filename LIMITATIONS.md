@@ -399,16 +399,16 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   *Code:* the mode tuple in `grim()` in `grim_check.py`, mirrored in
   `grimmer_check.py` and `audit/reverdict2.py`.
 
-  - **The checkable set misses real integer measures, and the miss rate is
+- **The checkable set misses real integer measures, and the miss rate is
   estimated from samples, not known.** 100 random rows from the 42,841 that
   were excluded as continuous or unknown (before the v1.5.3 name additions)
-  were rated by the author: 10 are integer measures the tool should have
-  tested (10.0%, 95% CI 5.5-17.4%). A second sample of 100 rows, drawn after
+  were rated by the author: 8 are integer measures the tool should have
+  tested (8.0%, 95% CI 4.1-15.0%; 11.0% if three unclear rows are counted). A second sample of 100 rows, drawn after
   the changes from rows not seen before (seed 7311, pool 42,430), contains 1
   (1.0%, 95% CI 0.2-5.4%). The second figure is the fairer one, because the
   instrument names added in v1.5.3 were chosen from the first sample. It is
   also a sample dominated by anthropometrics and laboratory values, so the
-  fall from 10% to 1% should not be read as a tenfold improvement. A further
+  fall from 8% to 1% should not be read as a measured improvement. A further
   three rows in the second sample are open to a different reading (an itch
   numeric rating scale that may be a weekly average, a suicidal ideation score
   whose instrument is unnamed), which would raise it to about 3%.
@@ -417,14 +417,20 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   *Code:* `audit/make_miss_sample.py`; ratings in `audit/miss_sample.csv` and
   `audit/miss_sample_v2.csv`.
 
-- **Age is unresolved, and it decides the miss rate.** Age in whole years is
-  an integer for each participant, but baseline tables almost always report
-  it as a mean of ages measured to a fraction of a year, or computed from
-  dates, so a mean with decimals is expected and GRIM may not apply. CONFIRM
-  does not test age. Age labels were 17 of the first sample's 100 rows and
-  21 of the second's. Counting them as integer measures would raise the miss
-  rate to 27% and 22% respectively. This is a question of convention that the
-  code cannot answer.
+- **Age is mostly whole years but not always, so it is not tested.** GRIM
+  run as if age were an integer on every plain-age row with discriminating
+  power (1,592 rows; `audit/age_check.py`) passes 1,382 (86.8%), where chance
+  alone would give 40.7%. Solving for the mix, about 78% of these rows behave
+  as means of whole-year ages and about 22% as continuous ages, computed from
+  dates of birth. The 210 failing rows are therefore mostly continuous ages,
+  not errors: testing age by its label would add about 210 flags that are
+  nearly all false. Age is left untested for that reason, so the integer
+  measures the tool skips include age, which was about 15 of the first
+  sample's 100 rows and 21 of the second's. The estimate assumes real
+  inconsistencies are rare and that continuous rows pass at the chance rate.
+  A paper-level rule (test age only where several age means in one paper all
+  pass) could recover the whole-year cases; it is not implemented.
+  *Code:* `audit/age_check.py`.
 
 - **A label that says "total score" does not make a measure an integer sum.**
   In the first version of v1.5.3 the generic tier accepted `total score` and

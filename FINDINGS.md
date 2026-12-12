@@ -495,13 +495,10 @@ a modified or expanded instrument, a unit in the label) remove exactly those
 fix, not a measured error rate.
 
 **The other direction was sampled.** From 42,841 rows excluded as continuous
-or unknown, a random sample of 100 was rated: 10 are integer measures that
-should have been tested (10.0%, 95% CI 5.5-17.4%). Seventeen of the 100 were
-age. A second sample of 100, drawn after the changes from rows not seen
+or unknown, a random sample of 100 was rated: 8 are integer measures that
+should have been tested (8.0%, 95% CI 4.1-15.0%). About fifteen of the 100 were age. A second sample of 100, drawn after the changes from rows not seen
 before, contains 1 (1.0%, 95% CI 0.2-5.4%). That sample is mostly
-anthropometrics and laboratory values, so it is a fair lower figure and not
-a tenfold gain. If age is counted as an integer measure the estimates become
-27% and 22%.
+anthropometrics and laboratory values, so it is a fair lower figure and not a full eightfold gain. If age is counted as an integer measure the estimates become 23% and 22%. Run as integers, 87% of 1,592 age rows pass GRIM against 41% expected by chance, so about 78% are whole-year values; but the rest would produce flags that are nearly all false, so age stays untested.
 
 **Twelve instrument names were added** (STAI, CGI-S/I, CASP, BDCAF, SVAWS,
 CAARS, SDQ, ISI, Berg balance, UPDRS, MDS-UPDRS, insomnia severity) and gave
