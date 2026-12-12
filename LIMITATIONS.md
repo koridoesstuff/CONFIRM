@@ -76,49 +76,39 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   PMC13259180 (16 rows; same variable at two timepoints), PMC13355162 (16 rows).
   *Code:* divider handling in `extract()` in `extract_tables.py`.
 
-- **GRIM reaches only 531 of 51,075 rows (1.0%).** The 11.9% flag rate rests on
+- **GRIM reaches only 590 of 51,075 rows (1.2%).** The 11.2% flag rate rests on
   that denominator. Baseline tables
   are dominated by continuous measures (age, BMI, height, weight, labs) that GRIM
   cannot evaluate by construction; the test only bites on integer instruments and
-  severity scores. Excluded: 25,643 continuous, 17,198 measure type unknown, 6,010
-  no sample size, 1,138 no discriminating power (n >= 10^decimals), 530 median/IQR
+  severity scores. Excluded: 27,305 continuous, 15,439 measure type unknown, 6,010
+  no sample size, 1,176 no discriminating power (n >= 10^decimals), 530 median/IQR
   rather than mean/SD, 17 likely subscale or per-item averages, 8 means outside
-  their instrument's valid range. GRIMMER reaches 461 rows: its ceiling
+  their instrument's valid range. GRIMMER reaches 476 rows: its ceiling
   depends on the dispersion as well as the sample size, so it is tested directly
   per row rather than derived from a formula.
   Coverage grows by naming more instruments with certainty and by adding tests
   with different reach, not by loosening the classifier.
-  *Examples:* the 63 flags span 28 papers; PMC13296589 (7), PMC12625294 (4) and
-  PMC12625497 (4) are the largest contributors, so the rate is not driven by any
+  *Examples:* the 66 flags span 30 papers; PMC13296589 (7), PMC12961822 (6) and
+  PMC12625497 (5) are the largest contributors, so the rate is not driven by any
   single table.
   *Code:* `NAMED_SCORE_RE` and the not-applicable branches in `grim_check.py`.
 
-- **Some flagged measures are still misclassified as integer counts.**
-  Ultrafiltration (L), Steps, and Cigarettes/day remain flagged despite likely
-  being continuous or period-averaged measures rather than single-observation
-  integer counts. Ultrafiltration is a fluid volume in litres — continuous, and
-  GRIM cannot apply to it at all. Steps and cigarettes per day are integer for a
-  single observation, but baseline tables normally report them averaged over a
-  period (steps/day over a week, cigarettes/day over a month), which makes each
-  patient's value non-integer and again puts them outside GRIM's assumptions.
-  These reach the checkable set through the generic count tier (`counts?`,
-  `cigarettes?`, `steps?`) and account for 7 of the 67 current flags (3 + 2 + 2),
-  which should therefore be treated as unverified rather than as findings. The
-  generic tier admits 14 flags in total; the other 7 — number of hospitalizations,
-  Modified Falls Efficacy Scale, UPDRS limb items, training sessions attended —
-  are genuine per-observation integer counts and are not in doubt.
-
-  A related case was fixed in v1.1.1: "Gestational week at birth" reached the
-  checkable set because the generic tier matched `births?` on "at birth" used
-  as a timepoint rather than as a count. That term is now removed; genuine
-  birth counts are still caught by `number of` and `parity`.
-  
-  *Examples:* PMC12508196 (`Ultrafiltration of the studied hemodialysis session,
-  L`, 3 flags), PMC12677381 (`Steps, mean (SD)`, 2 flags), PMC12885348
-  (`Cigarettes per day, n`, 2 flags).
-  *Code:* generic tier `INTEGER_RE` in `grim_check.py`. Fixing this means either
-  removing those terms from the generic tier or requiring a per-observation
-  qualifier — both trade coverage for correctness.
+- **Applicability was audited by hand in v1.5.3; the flags it removed were
+  not a rounding of the problem.** The author rated all 107 flags of v1.5.2
+  against each paper's own table. 88 are measures that can only take whole
+  numbers; 19 (17.8%) should not have been tested, across seven variables:
+  Expanded SPPB (4), Modified Falls Efficacy Scale (3), HD sessions per week
+  (3), HDF sessions per week (3), Ultrafiltration in litres (3), Cigarettes
+  per day (2) and Parity per cluster (1). The three causes were a rate over a
+  period, a modified or expanded version of an integer instrument, and a unit
+  in the label. Three label rules now veto exactly those cases (`RATE_RE`,
+  `VARIANT_RE`, `UNIT_RE` in `grim_check.py`), and none of them removes any of
+  the 88. The rules were written from the 19, so "0 known false flags" after
+  the fix describes the data the rules were built on, not a fresh error rate.
+  The rater is the tool's author, not an independent party.
+  *Examples:* PMC13194877 (`HD sessions per week`, 3 flags), PMC13049596
+  (`Expanded SPPB score`, 4), PMC12620591 (`Modified Falls Efficacy Scale`, 3).
+  *Code:* the veto block above `_classify` in `grim_check.py`.
 
 - **The subscale exclusion rule applies to flagged and passed rows alike, by design.** 
   When a named instrument's mean falls below its subscale threshold, the
@@ -305,7 +295,7 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   (n = 3..6) and asserts that no attainable value is ever rejected: 0 false
   flags. `audit/reverdict2.py` re-decides all 942 checked rows by inverse
   interval arithmetic: 0 disagreements. `audit/row_values4.py` re-reads rows from
-  the raw XML with a parser sharing no code with the extractor: all 107 flagged
+  the raw XML with a parser sharing no code with the extractor: all 103 flagged
   rows verified, 0 mismatches, 0 unlocated; and on 400 random ordinary rows, 364
   verified with 2 mismatches, both the comma case above. `audit/sanity_check.py`
   tests for values that cannot be right at all — a negative standard deviation,
@@ -321,7 +311,7 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   `audit/scrutiny_full.R` runs every row that reached a verdict through the
   scrutiny R package, a separate implementation whose GRIMMER follows Allard's
   Analytic-GRIMMER rather than the parity condition used here. It agrees on all
-  531 GRIM and all 461 GRIMMER rows under the matched rounding convention. Run
+	590 GRIM and all 476 GRIMMER rows under the matched rounding convention. Run
   in both directions rather than on the flagged rows alone, it found six rows
   this pipeline had wrongly passed; see v1.5.1 in `FINDINGS.md`. The earlier
   `audit/scrutiny_check_v2.R` covers only the flagged rows and so tests one
@@ -408,3 +398,54 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   narrower claim than "arithmetically impossible" and should be read as such.
   *Code:* the mode tuple in `grim()` in `grim_check.py`, mirrored in
   `grimmer_check.py` and `audit/reverdict2.py`.
+
+  - **The checkable set misses real integer measures, and the miss rate is
+  estimated from samples, not known.** 100 random rows from the 42,841 that
+  were excluded as continuous or unknown (before the v1.5.3 name additions)
+  were rated by the author: 10 are integer measures the tool should have
+  tested (10.0%, 95% CI 5.5-17.4%). A second sample of 100 rows, drawn after
+  the changes from rows not seen before (seed 7311, pool 42,430), contains 1
+  (1.0%, 95% CI 0.2-5.4%). The second figure is the fairer one, because the
+  instrument names added in v1.5.3 were chosen from the first sample. It is
+  also a sample dominated by anthropometrics and laboratory values, so the
+  fall from 10% to 1% should not be read as a tenfold improvement. A further
+  three rows in the second sample are open to a different reading (an itch
+  numeric rating scale that may be a weekly average, a suicidal ideation score
+  whose instrument is unnamed), which would raise it to about 3%.
+  *Examples:* the one missed row is `Geriatric Depression Scale (GDS)`,
+  mean 5.4, SD 4.0, n 102 (PMC12823385).
+  *Code:* `audit/make_miss_sample.py`; ratings in `audit/miss_sample.csv` and
+  `audit/miss_sample_v2.csv`.
+
+- **Age is unresolved, and it decides the miss rate.** Age in whole years is
+  an integer for each participant, but baseline tables almost always report
+  it as a mean of ages measured to a fraction of a year, or computed from
+  dates, so a mean with decimals is expected and GRIM may not apply. CONFIRM
+  does not test age. Age labels were 17 of the first sample's 100 rows and
+  21 of the second's. Counting them as integer measures would raise the miss
+  rate to 27% and 22% respectively. This is a question of convention that the
+  code cannot answer.
+
+- **A label that says "total score" does not make a measure an integer sum.**
+  In the first version of v1.5.3 the generic tier accepted `total score` and
+  `test score`. Three of the 22 variables it admitted cannot be sums: the
+  Gastrointestinal Symptom Rating Scale total (mean 2.22), the Oxford
+  Happiness Questionnaire total (2.24) and the EoG-HSS total (0.39) are item
+  averages, and a sum of whole-number item scores cannot be that low. They
+  produced 6 flags. Both terms were removed again. Named instruments (STAI,
+  CGI-S, ISI, UPDRS, Berg, CASP, BDCAF, CAARS, SVAWS, SDQ, insomnia severity)
+  are accepted by name, because their published scoring is known. The name
+  list was drawn from the same rows it was then measured on, so it is a
+  coverage choice, not evidence of coverage.
+  *Code:* `NAMED_SCORE_RE` and `INTEGER_RE` in `grim_check.py`.
+
+- **A standard error was read as a standard deviation.** A table headed
+  "mean (SE)" was stored as mean and SD. In PMC12855391 the CGI-S rows
+  (mean 3.7, "SD" 0.05, n 181) produced three GRIMMER flags that tested an
+  SE as if it were an SD. A label carrying `(SE)`, `SEM` or `standard error`
+  is now refused for GRIMMER (`not applicable - SE reported, not SD`); six
+  rows were affected, three flagged and three not. GRIM on the same rows is
+  unchanged, because the mean is still a mean. The guard works on the label
+  only, so a table that states SE in a caption rather than in the row label is
+  not caught.
+  *Code:* `SE_RE` and `REASON_SE` in `grimmer_check.py`.

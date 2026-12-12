@@ -71,6 +71,10 @@ NAMED_SCORE_RE = re.compile(
     r"\b(hdrs|ham-?d|hamilton|hama|madrs|phq-?\d*|gad-?\d*|bdi(?:-?ii)?|beck|mmse"
     r"|moca|shaps|panss|y-?bocs|ies-?r|psqi|epworth|ess|audit|fagerstr\w+"
     r"|hads|who-?5|ces-?d)\b"
+    # instruments the applicability audit found sitting in "unknown":
+    # all are sums of integer items or ordinal point allocations
+    r"|\b(stai|cgi(?:-[si])?|casp(?:-19)?|bdcaf|svaws|caars|sdq"
+    r"|isi|insomnia severity|berg balance|updrs|mds-?updrs)\b"
     # ICU / illness severity (integer point allocations)
     r"|\b(apache(?:\s*(?:i{1,3}v?|\d))?|sofa|qsofa|saps(?:\s*(?:ii|3|\d))?|news-?2?"
     r"|mews|rass)\b"
@@ -158,6 +162,15 @@ def decimals(value: str) -> int:
     return len(value.partition(".")[2])
 
 
+RATE_RE = re.compile(
+    r"\bper\s+(?:day|week|month|hour|year|session|cluster)\b"
+    r"|/\s*(?:day|week|month|hour|year|session|cluster)\b", re.I)
+
+VARIANT_RE = re.compile(r"\b(?:expanded|modified)\b", re.I)
+
+UNIT_RE = re.compile(
+    r"(?:\(|\[|,\s*)\s*(?:L|mL|dL|kg|g|mg|cm|mm|m|min|s|h|%|D|bpm|U/L|mg/dL|"
+    r"mmHg|mmol/L|μmol/L|ng/mL|pg/mL|kg/m2|m/s)\s*(?:\)|\]|$)", re.I)
 def _classify(label: str) -> str:
     """Precedence, strongest evidence first:
       1. a named instrument known to be integer-valued
@@ -165,6 +178,8 @@ def _classify(label: str) -> str:
       3. generic count language
     Anything else stays "unknown" and is excluded rather than assumed.
     """
+    if RATE_RE.search(label) or VARIANT_RE.search(label) or UNIT_RE.search(label):
+        return "continuous"
     if NAMED_SCORE_RE.search(label):
         return "integer"
     if CONTINUOUS_RE.search(label):

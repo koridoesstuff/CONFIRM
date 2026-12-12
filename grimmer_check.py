@@ -40,6 +40,9 @@ from __future__ import annotations
 import argparse
 import csv
 import math
+import math
+import re
+import sys
 import sys
 from collections import Counter
 from decimal import Decimal, ROUND_HALF_DOWN, ROUND_HALF_EVEN, ROUND_HALF_UP
@@ -54,6 +57,8 @@ REASON_UNKNOWN = "not applicable - measure type unknown"
 REASON_NO_SD = "not applicable - no standard deviation"
 REASON_MEAN_FAILS = "not applicable - mean fails GRIM"
 REASON_NO_POWER = "not applicable - no discriminating power"
+REASON_SE = "not applicable - SE reported, not SD"
+SE_RE = re.compile(r"\(\s*SE\s*\)|\bSEM\b|standard error|\bmean\s*±\s*SE\b", re.I)
 
 
 def _rounds_to(value: float, target: str, d: int) -> bool:
@@ -228,6 +233,8 @@ def main() -> int:
             category, reason = "not-applicable", REASON_UNKNOWN
         elif not sd:
             category, reason = "not-applicable", REASON_NO_SD
+        elif SE_RE.search(r["variable"]):
+            category, reason = "not-applicable", REASON_SE
         elif range_verdict(r["variable"], r["mean"]):
             category = "not-applicable"
             reason = range_verdict(r["variable"], r["mean"])

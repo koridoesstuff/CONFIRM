@@ -8,10 +8,10 @@ Papers are cited by PMCID. Same convention as `LIMITATIONS.md`.
 
 **Corpus: 9,698 papers** (the first 9,999 PMIDs of the query, less publisher-blocked
 records), yielding 51,075 extracted rows from 3,233 papers with usable baseline
-tables. Of **531 checkable rows, 63 are flagged (11.9%)**, across 28 papers.
+tables. Of **590 checkable rows, 66 are flagged (11.2%)**, across 30 papers.
 
 GRIMMER, added in v1.1, tests the standard deviation on the same principle.
-It is checkable on 461 rows and flags 44 across 31 papers. No row is flagged by
+It is checkable on 476 rows and flags 37 across 29 papers. No row is flagged by
 both tests, since rows whose mean already fails GRIM are excluded; 7 papers
 carry flags from both, and 52 carry at least one. Two flags fall in PMC13296589,
 on rows that pass GRIM:
@@ -52,7 +52,7 @@ Arithmetic for the two of the ten confirmed by hand but not examined further
 | PHQ-9, PMC13370186, Waitlist | 44 | 9.38 | 412/44 = 9.36, 413/44 = 9.39 | unreachable |
 | BDI, PMC13260263, arm T | 8 | 9.2 | 74/8 = 9.25 | withdrawn — see correction |
 
-The 11.9% rate rests on a denominator of 531 — 1.0% of all extracted rows. See
+The 11.2% rate rests on a denominator of 590 — 1.2% of all extracted rows. See
 `LIMITATIONS.md` on GRIM's narrow reach.
 
 ## Flagship finding — PMC13296589, Table 3
@@ -477,3 +477,57 @@ Verification on the new corpus: `audit/oracle_check.py` 0 false flags,
 papers in agreement, and `audit/scrutiny_full.R` in full agreement with
 scrutiny 1.0.0 on all 531 GRIM and all 461 GRIMMER rows under the matched
 rounding convention.
+
+## Changes in v1.5.3
+
+Applicability was checked by hand, and the classifier changed in response.
+The question put to every flag was whether the measure can only take whole
+numbers for each participant, which is the only thing GRIM assumes.
+
+**Every flag was rated against its source table.** The author rated all 107
+flags of v1.5.2 from each paper's own table. 88 hold; **19 (17.8%) should not
+have been tested** -- Expanded SPPB (4), Modified Falls Efficacy Scale (3), HD
+sessions per week (3), HDF sessions per week (3), Ultrafiltration in litres
+(3), Cigarettes per day (2), Parity per cluster (1). Two of the seven were
+already listed as known limitations. Three label rules (a rate over a period,
+a modified or expanded instrument, a unit in the label) remove exactly those
+19 and none of the 88. The rules were written from the 19, so the result is a
+fix, not a measured error rate.
+
+**The other direction was sampled.** From 42,841 rows excluded as continuous
+or unknown, a random sample of 100 was rated: 10 are integer measures that
+should have been tested (10.0%, 95% CI 5.5-17.4%). Seventeen of the 100 were
+age. A second sample of 100, drawn after the changes from rows not seen
+before, contains 1 (1.0%, 95% CI 0.2-5.4%). That sample is mostly
+anthropometrics and laboratory values, so it is a fair lower figure and not
+a tenfold gain. If age is counted as an integer measure the estimates become
+27% and 22%.
+
+**Twelve instrument names were added** (STAI, CGI-S/I, CASP, BDCAF, SVAWS,
+CAARS, SDQ, ISI, Berg balance, UPDRS, MDS-UPDRS, insomnia severity) and gave
+15 new flags. Adding `total score` and `test score` to the generic tier was
+tried and reverted: the Gastrointestinal Symptom Rating Scale, Oxford
+Happiness Questionnaire and EoG-HSS totals are item means, so the tier
+admitted six flags that cannot be right. The 15 new flags were checked for
+applicability from their labels and values; their sample sizes are inferred,
+and verifying those against the papers is [OPEN -- update when done].
+
+**One new fault class.** A "mean (SE)" table was stored as mean and SD
+(PMC12855391, CGI-S, n 181, "SD" 0.05) and produced three false GRIMMER
+flags. Labels carrying (SE), SEM or standard error are now refused for
+GRIMMER; six rows moved, three of them flagged.
+
+**Results.** GRIM flags 66 of 590 checkable rows (11.2%) across 30 papers;
+GRIMMER 37 of 476 (7.8%) across 29. 7 papers carry both, and 52 carry at
+least one. 103 flags in total, down from 107: 19 removed, 15 added.
+
+**Verification.** `audit/oracle_check.py` 0 false flags; `audit/reverdict2.py`
+0 disagreements across 1,066 rows; `audit/sanity_check.py` 0 impossible values
+(13 suspicious shapes, unchanged); `audit/row_values4.py` 103 of 103 flags
+verified against the source XML with 0 mismatches; `audit/smoke_test.py`
+52 of 52 papers agree after a fresh re-extraction. Against scrutiny 1.0.0
+under `up_or_down`, GRIM agrees on 590 of 590 and GRIMMER on 476 of 476;
+under strict `up`, 7 GRIM rows and 1 GRIMMER row differ, a convention
+difference. `audit/export_for_scrutiny.py` now produces the two scrutiny
+input files; run on the v1.5.2 results it reproduces the committed files
+exactly.
