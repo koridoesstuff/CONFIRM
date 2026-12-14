@@ -1,0 +1,101 @@
+verdict,variable,mean,sd,n,pmcid,table_caption
+J,Mean (SD),30.1,6.5,58,PMC12887464,Table 2 Baseline characteristics by treatment arm
+N,Height [m],1.8,0,6,PMC13196652,Table 1. Baseline characteristics (mean ± sd is displayed). yGT – gamma-glutamyl transferase; APTT – activated partial thromboplastin time; ALAT – alanine aminotransferase; ASAT – aspartate aminotransferase; ALP – alkaline phosphatase; bp – blood pressure; CK – Creatinine kinase; CRP – C reactive protein; eGFR – estimated glomerular filtration rate; hf – heart frequence; LDH – lactate dehydrogenase; MAP – mean arterial pressure; PCZ – Procizumab; pt – prothrombin time; spO2- peripheral oxygen saturation; * represent means with exclusion of participant PCZ.25 (of whom data are listed in Supplementary table S1).
+N,Waist circumference (cm),93,13,114,PMC12525202,Table 1 Baseline characteristics of study participants.
+N,Duration (Day),66.5,16.9,30,PMC12542188,Table 1 General characteristics of participants
+N,Postoperative Pain Levels - 6 h,2.4,1.77,40,PMC12613650,Table 1 Demographic characteristics and pain levels in patients treated with XP-Endo finisher and needle irrigation (* - Significant)
+N,Analytical parameters - Creatinine (mg/dL),0.7,0.5,78,PMC13150047,TABLE 1 Baseline demographic and clinical characteristics of the patients.
+N,"Maternal sociodemographic/clinical - Weight at recruitment, kg (mean±SD)",57.44,11.08,368,PMC13034390,Table 1 Maternal baseline characteristics at enrolment
+N,"BMI, kg/m2",22.1,3.57,679,PMC13194877,Table 1 Baseline characteristics
+N,Preoperative pulmonary function - % of predicted FEV1 (%),93.23,15.05,31,PMC13238043,Table 1 Baseline Characteristics of Patients
+N,Weekly physical exercise levels (minutes),42.1,43.7,97,PMC12946272,Table 2 Baseline characteristics of the participants (n = 194)
+N,Tear meniscus height before treatment (mm),0.33,0.14,40,PMC12928939,Table 1 The baseline charateristics of medication group and IPL group before treatment.
+J,Mean (SD),5.2,4.4,191,PMC12584251,Table 2 Teachers’ sociodemographic characteristics
+N,"Anthropometric and body composition parameters - Total body fat, kg",42.35,8.55,35,PMC13009092,"Table 1 Sociodemographic, anthropometric, cardiometabolic characteristics, and dietary consumption according to sex"
+N,Size of periapical lesion (mm),2.5,2,48,PMC12506317,Table 1 Baseline demographic and clinical characteristics of patients
+A,Demographic variables - Age,37.45,8.66,80,PMC13062035,Table 1 Demographic and baseline characteristics by group: means (standard deviations) and frequencies. Differences between groups at baseline were examined using appropriate parametric or non-parametric tests.
+N,Relative HU 0 M,0.83,0.24,16,PMC13169988,Table 1 Demographic and baseline clinical characteristics of the study participants
+N,Body mass (kg),57.9,7.16,11,PMC13256049,Table 1 Baseline characteristics of participants.
+Y,Geriatric Depression Scale (GDS),5.4,4,102,PMC12823385,Table 1 Baseline characteristics
+A,"Age, M (SD)",26.25,5.3,40,PMC12745815,"Table 1. Demographic and clinical characteristics of the sample, n = 110"
+A,"Age at time of surgery, years, mean (SD)",73.8,6.1,23,PMC12983056,Table I Patient demographics data
+N,BMI（kg/m²）,25.1,3.5,25,PMC13152142,Table 1 Comparison of baseline characteristics between the E group and C group.
+N,Time since last TKA (weeks),13,6,39,PMC13169472,TABLE 1 Baseline characteristics of participants.
+J,Left sided,12,48,64,PMC12986630,Table 1 Baseline demographics and health characteristics of 64 patients with inflammatory bowel disease.
+N,Nerve exposure length (cm),2.7,0.6,50,PMC12881059,Table 1 Comparison of baseline characteristics and clinical outcomes between IONM and control groups
+N,Ultrasound characteristics - LA area ave. ± SD in cm2,19.6,3.2,59,PMC12757925,"TABLE 1 Characteristics of the study participants, overall and by study arm."
+N,Neuroimaging (normalized) - Global efficiency,0.85,0.03,226,PMC12866270,"Table 1. Baseline characteristics of participants (modified ITT population, N = 457)."
+N,BMI (kg/m2),30,3.1,11,PMC12527604,Table 3 Baseline characteristics of participants by intervention group.
+N,Operative time (min),43.1,22.2,42,PMC12571117,Table 1 Patient Characteristics and Perioperative Clinical Data
+N,FDG-PET SUVmax (g·mL−1),7.7,4.8,49,PMC13347716,TABLE 1 Participant demographics and baseline disease characteristics
+N,"Duration of surgery, min",75.5,25.8,16,PMC13303052,Table 1 Demographic and Clinical Characteristics.
+A,Age (years),46.76,12.95,193,PMC13375813,Table 1 Baseline demographic and clinical characteristics of the enrolled participants.
+N,Lean Muscle Mass (g),38573.6,5333.75,10,PMC12609709,Table 1 Descriptive Characteristics of Participants (n = 20).
+A,"Age, years, mean ± SD (range)",59.1,11.5,50,PMC13317045,"Table 1 Baseline demographic, clinical and oncological characteristics"
+N,mean duration of treatment,9.38,1.04,32,PMC12836804,Table 1 Baseline demographic characteristics of participants
+N,Systolic blood pressure – mmHg,119.54,9.29,69,PMC13308866,Table 1 Characteristics of study participants according to dropout status.
+N,Fasting glucose (mg/dL),108,8.3,10,PMC12844659,"Table 1 Baseline (T0) anthropometric, metabolic, and neuroendocrine characteristics by dietary intervention group."
+N,KCCQ - Quality of life,62,23,144,PMC12607287,Table 2. Baseline characteristics.
+N,"I-NRS score, mean ± SD",5.6,2.8,223,PMC12855095,Table 1 Clinical characteristics of patients with moderate-to-severe plaque psoriasis.
+N,Gestational week,38,2.7,44,PMC13105419,Table 1 The demographic and obstetric characteristics of the participants.
+A,Age,49.4,1.7,67,PMC13160988,Table 1 Characteristics by intervention group
+N,Blood eosinophil count(109/L) - Mean (SD),0.255,0.248,11,PMC13262092,Table 1 Baseline demographics and clinical characteristics of the study population with controlled moderate asthma (part 1)
+N,Time to initial infection [months],19.9,7.99,20,PMC12849268,"Table 1 Baseline group characteristics at pre-assessment, mean (sd)"
+J,High school graduate,31.1,14,45,PMC12795868,Table 1 Characteristics of the cases
+A,"Age(Years), Mean(SD)",51.8,6.5,1799,PMC12584606,Table 1. Demographic characteristics of study participants by vaccine lots (SS).
+N,"Clinical findings - BMI, kg/m2(mean ± SD)",29.9,4.1,23,PMC12978375,Table 2 – Demographic and clinical characteristics of patients at baseline
+A,"Age, years",46,15,362,PMC12992165,TABLE 1 Participant characteristics.
+A,"Age, years",62.2,12.8,99,PMC13384445,Table 1. Baseline characteristics of the study population
+N,YPAS- summary index score - Vigorous activity baseline,16.3,16.4,12,PMC13212392,Table 3 Characteristics of participants according to baseline anti (−) or pro (+) inflammatory e-DII scores
+N,"Dietary profile - Cholesterol, mg/day",198.2,56.9,33,PMC12796283,Table 1 Baseline characteristics of the study population according to randomisation.
+N,Recovery time (min),18.5,9.5,27,PMC13092243,Table 1 General Characteristics
+N,Dose of ropivacaine [mg],115,73,40,PMC13053553,"Table 1 Patient, surgery and anaesthesia characteristics of the study groups"
+N,Diastolic blood pressure (mmHg),62.4,6.7,12,PMC12967394,Table 1 Demographics and baseline characteristics (safety analysis set)
+A,Age (years),52,10.9,211,PMC12881390,Table 1 Baseline characteristics (full analysis set)
+N,Height (cm),180.6,6.9,24,PMC13164687,Table 1 Baseline characteristics of the participants.
+N,Pulmonary function - FEV1 (% pred),115,16,12,PMC12510899,TABLE 1 Characteristics of the participants.
+A,"Age (y), mean ± SD",72.6,4.7,43,PMC12690915,Table 2 Demographic and perioperative characteristics of patients by group
+A,"Age at inclusion, mean in years (SD)",59.7,10.4,25,PMC13167631,TABLE 1 Patient characteristics.
+N,WHODAS,27.78,4.73,49,PMC12488167,Table 1. Baseline characteristics of participants.
+N,"Employment, n (%) - Employed",39,59.1,67,PMC12707896,Table 1. Baseline characteristics of the intention-to-treat sample (n = 134) for multi-modal motion-assisted memory desensitization and reconsolidation (3MDR) and treatment as usual (TAU)
+A,Age (years),50.45,3.32,26,PMC12482894,Table 1 Demographic and surgical characteristics of the study groups
+N,"Retinopathy (no, %)",35,87.5,43,PMC13243959,TABLE 1 Baseline characteristics of study participants of the full set group.
+N,Demographics - -mean (SD)-years,6,4.9,412,PMC12763905,Table 1 Demographics and medical characteristics of participants included in the analysis
+N,Simplified risk prediction index,7.82,9.49,44,PMC12764252,Table 1 Baseline Patient Characteristics and Anesthetic Management Parameters
+N,"Light Exposure (M, SD) - Light glasses use (days)",21,8.87,60,PMC12640611,TABLE 1 Comparison of the demographic and clinical characteristics of the post‐operative women with breast cancer in the blue light (BL) and dim light (DL) groups.
+N,"BMI, kg m−2, n (%) - Weight on DOS (kg)",122.9,20.2,35,PMC13375533,Table 1 Baseline characteristics
+A,"Age, Mean (SD)",49.8,11.8,55,PMC13398423,"Table 5: Descriptive characteristics of participant characteristics by Intervention group (up to July 31, 2025)"
+N,Baseline weight (kg) - Mean (SD),82.2,10.8,6,PMC13380293,TABLE 1 Baseline demographics (FAS).
+N,"School education, No. (%) - 10 years (German Mittlere Reife/Vocational School)",11,25.6,44,PMC13214313,Table 2 Baseline Characteristics
+A,Age (years),61.2,8.95,30,PMC13318024,Table 1 Baseline demographic and clinical characteristics of the patients.
+J,Part D,2.96,1.24,54,PMC13101155,Table 1 Baseline characteristics of two groups
+N,Blood pressure - Heart rate (bpm),69.11,10.89,19,PMC13021951,Table 1 Patient baseline characteristics
+N,CGM - %TBR <54 mg/dL,0.2,0.8,22,PMC12890758,TABLE 1 Baseline characteristics of the participants included in the analysis.
+N,Systolic blood pressure,129,18,30,PMC12527351,Table 1 Baseline characteristics of the patients
+A,Demographic characteristics - Age (years),29.65,7.25,17,PMC12892738,Table 1 Baseline demographic characteristics and CMS kinematic variables (n = 35)
+N,STS time (s),20.7,11.1,146,PMC12704421,Table 1 Baseline characteristics of participants.
+J,Female,21.6,4.79,39,PMC13287990,Table 2 Demographic characteristics of the participants (N = 78).
+N,"Years of experience in healthcare, mean (SD)",6.6,6.3,25,PMC12690956,Table 1 Baseline characteristics of the study participants
+N,"Gender, n (%) - Suicidal ideation, M (SD)",24.5,11.1,45,PMC13217941,Table 3 Trial group baseline measures
+N,"Total cholesterol, mg dL",203.6,49.6,14,PMC12986483,Table 1 Demographics and characteristics of trial patients.
+J,Alcohol Use 1 - No,1680,81.6,2930,PMC13019632,"Table 2. Baseline demographics of individuals initiating ART at the Themba Lethu HIV Clinic in Johannesburg, South Africa from 2019–2022 by ART regimen (N = 2930)"
+N,HS-CRP (mg/dL),1.6,1.9,13,PMC13318618,Table 1 Baseline clinical and metabolic characteristics of study participants.
+N,BMI distribution - Weight (kg),84.2,8.55,12,PMC13341324,TABLE 1 Baseline demographics and clinical characteristics.
+N,"FVC (L, x¯±s )",3.47,0.22,30,PMC12777999,Table 1. Comparison of baseline characteristics of patients in three groups.
+J,"Rural (< 2,500 people)",15.4,2,13,PMC12818555,Table 1 Demographic Characteristics of Concerned Significant Others
+J,Mean (SD),159.1,8.4,600,PMC12751179,Table 1 Comparison of demographic and baseline characteristics in stage 2
+N,"AST, mean (SD), U/L",24.8,11.6,337,PMC12811813,Table 1. Baseline Characteristics in the Full Analysis Set
+N,Dose of ropivacaine [mg],124,84,40,PMC13053553,"Table 1 Patient, surgery and anaesthesia characteristics of the study groups"
+A,Age (years),67.5,11.2,58,PMC12891755,TABLE 1 Patient characteristics at baseline by randomization: Exercise group and control group.
+J,Planned puncture site - Any crossover,6,14,254,PMC12783259,Table 1 Clinical characteristics
+A,"Age, years (mean ± SD)",33.1,5.4,80,PMC12673445,TABLE 1 Baseline characteristics.
+N,FT4 (pmol/L),5.5,5.8,26,PMC12522551,Table 1 Characteristics of the study participants by treatment arm at baseline
+J,Number of lifetime male sex partners - 0–3,150,53.2,295,PMC13016981,Table 1. Baseline Demographic and Behavioral Characteristics of the Study (HNRT) Population
+N,Emergency treatment - Mean SBP at randomisation,134.2,16.2,1868,PMC13344104,Table 1 Baseline characteristics according to achieved mean SBP at 140 mmHg threshold.
+N,"Post-stroke duration (months), mean (SD)",23.5,31.7,16,PMC12772984,TABLE 2 Demographic Data and Clinical Variables of Participants
+A,"Age (years), mean ± SD",50.12,9.04,17,PMC12979596,Table 1 Demographic and clinical characteristics of the participants.
+N,Cigarette smoking - Exercise heart rate (beats/min),130.3,14.41,232,PMC12799384,TABLE 1 Baseline participant characteristics by lifestyle intervention group.
+N,"Children with ASD - Duration of ASD, mean (SD) [range], y",2.74,1.5,77,PMC12784228,Table 1. Comparisons of Sociodemographic and Clinical Characteristics of Participants Between Both Study Groups at Baseline Measurement
+J,Breathlessness and activities,40.6,16.97,38,PMC13130782,Table 1 Characteristics of patients with baseline and a 24-week HRCT scans by dose group
+A,"Age, mean (SD) years",37.7,8.8,6,PMC12882757,Table 1 Baseline demographics and disease characteristics of the participants with asthma by treatment group
+A,Age (years),63.7,10.9,51,PMC13077294,Table 1 Baseline characteristics

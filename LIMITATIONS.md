@@ -103,8 +103,9 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   period, a modified or expanded version of an integer instrument, and a unit
   in the label. Three label rules now veto exactly those cases (`RATE_RE`,
   `VARIANT_RE`, `UNIT_RE` in `grim_check.py`), and none of them removes any of
-  the 88. The rules were written from the 19, so "0 known false flags" after
-  the fix describes the data the rules were built on, not a fresh error rate.
+  the 88. The rules were written from the 19, so the fix is not a measured error rate, and
+  it says nothing about whether a flag's sample size is right (see the
+  n-verification entry at the end of this file).
   The rater is the tool's author, not an independent party.
   *Examples:* PMC13194877 (`HD sessions per week`, 3 flags), PMC13049596
   (`Expanded SPPB score`, 4), PMC12620591 (`Modified Falls Efficacy Scale`, 3).
@@ -144,7 +145,7 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   would have its rows tested against the wrong ladder. At least one flag —
   MMSE TCG in PMC12815704 — is reachable under the population convention and
   should be treated as unresolved rather than as a finding. The same caveat
-  applies to all 33 flags. `audit/sd_check.py` shows the working for any single
+  applies to every GRIMMER flag. `audit/sd_check.py` shows the working for any single
   row under both conventions. Accepting a value reachable under either
   denominator, as `grim()` now does for rounding, would remove the assumption
   at some cost in detection.
@@ -215,6 +216,9 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   wrong. The complementary-sum test rejects the clearest failure: in PMC12988633 
   the control arm reports 6 (0.20) and 24 (0.80) as proportions rather than 
   percentages, which implies n=3000, and the arm is excluded because 6+24 is 30.
+  The n a flag uses is this inferred n or the header n, which is
+  not necessarily the n the statistic was computed on; see the n-verification
+  entry at the end of this file.
     *Code:* `recover_group_n()` in `extract_tables.py`.
 
 - **A dash used as a minus sign was dropped, so negative values were stored as
@@ -304,7 +308,9 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   be re-derived wrongly the same way twice but an impossible one stays
   impossible. Together these bound the arithmetic and the flagged values. They do
   not bound label classification or table-structure decisions, which remain the
-  larger uncertainty.
+  larger uncertainty. They also do not bound whether a flag's sample size is
+  the one the paper used; that was audited by hand in v1.5.3 (see the
+  n-verification entry at the end of this file).
   *Code:* `audit/oracle_check.py`, `audit/reverdict2.py`,
   `audit/row_values4.py`, `audit/sanity_check.py`.
   Since v1.5.0 there is also a check by code this project did not write.
@@ -396,6 +402,13 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   every flag materially, so it has not been. A flag therefore means "not
   reachable under any of three standard rounding conventions", which is a
   narrower claim than "arithmetically impossible" and should be read as such.
+    In the v1.5.3 n audit two flagged rows were reachable only if the paper
+  truncated: BDCAF 2.06 at n=30 in PMC12873173 (62/30 = 2.0667; the source
+  data print 2.07, and the paper rounds elsewhere), and the CGI-S SD 0.43 at
+  n=50 in PMC13088220 (the paper's own t-test fixes the sum of squares, which
+  gives an SD of 0.4352, printed as 0.43 only if truncated). Two rows is what
+  was seen, not evidence of how common truncation is. The cause was unstated
+  in both papers.
   *Code:* the mode tuple in `grim()` in `grim_check.py`, mirrored in
   `grimmer_check.py` and `audit/reverdict2.py`.
 
@@ -455,3 +468,64 @@ need to change to remove it. Papers are cited by PMCID where applicable.
   only, so a table that states SE in a caption rather than in the row label is
   not caught.
   *Code:* `SE_RE` and `REASON_SE` in `grimmer_check.py`.
+
+- **Every flag rests on a sample size the paper may not have used.** The tool
+  tests each mean against the group n in the table header, or an n recovered
+  from the paper's percentages. Trials that analyse only participants with
+  data (complete case) can have a smaller n behind a statistic than the header
+  shows. In v1.5.3 the 15 new flags and 11 older flags in the same papers
+  were checked by hand against their papers (26 rows,
+  `audit/n_verification.csv`): 4 hold, 9 rest on an n the paper does not
+  support, and 13 could not be settled. For 3 of the 9 the true n is unknown,
+  so the flag may still hold at it. The 11 older rows are not a sample, so
+  they give no rate for the older flags. In PMC12625497 the header gives 189
+  and 176, but the supplement shows 61 CGI-S values missing at baseline; only
+  arm sizes 160 and 144 reproduce every printed CGI-S mean and SD, and at
+  those sizes the flag does not fail. That paper's four BDI-II and MADRS
+  flags were in the v1.5.2 results and are invalid as stated (38 and 4 values
+  missing). Some papers disagree with themselves, so no single n fits every
+  row: PMC13092999 has its CONSORT arms swapped, PMC12961822's tables give
+  different n, and PMC13127002's printed total differs from its arms. Rows
+  like these end as unresolvable. A flag should not be read as a finding
+  until its n has been checked against the paper; the tool prints "n INFERRED"
+  for the same reason. Reading per-arm analysed n from flow diagrams and
+  supplements is not automated.
+  *Examples:* PMC12625497 (BDI-II, MADRS, CGI-S), PMC12548303 (ISI),
+  PMC12767112 (CASP).
+  *Artifacts:* `audit/n_verification.csv`, `audit/flag_diff_grim_v20_v22.txt`,
+  `audit/flag_diff_grimmer_v21_v24.txt`.
+
+- **A named-instrument rule assumes the published scoring, and papers do not
+  always follow it.** The acronym CASP is shared by CASP-19, a quality-of-life
+  scale, and a stroke scale; the rule cannot tell them apart, and PMC12767112
+  uses the stroke scale. The STAI rule assumes a raw sum of 20 items scored
+  1-4 (range 20-80), but some papers report standardised or percentile
+  scores. In PMC13088220 the printed STAI-state SDs of 25.83 and 24.72 exceed
+  the largest SD a raw 20-80 score can have at those means, sqrt((mean - 20) x
+  (80 - mean)) = 25.27 and 20.99, so those values are not raw sums. Where a
+  paper does not document its scoring, the verdict on its flags is
+  unresolvable at best.
+  *Examples:* PMC12767112 (CASP), PMC13088220 (STAI state, mean 71.43, SD
+  24.72; mean 66.17, SD 25.83).
+  *Code:* `NAMED_SCORE_RE` in `grim_check.py`.
+
+- **A sub-header can be attached to rows that are not under it.** In
+  PMC13088220 the label "CAARS-O:L (mean +- SD) -" was carried onto BDI-II,
+  STAI state, CGI-S, FAST and WHODAS 2.0, although the paper lists each as its
+  own row. In PMC12508196 "Comorbidity or primary kidney disease, number" was
+  carried onto an ultrafiltration volume in litres. Where the instrument name
+  is in the row itself the verdict is unaffected, but the variable name in the
+  output is wrong, and a reader matching rows by name will be misled. This is
+  the same mechanism as the first entry in this file; its guard stops a prefix
+  admitting a row but does not repair the name shown.
+  *Examples:* PMC13088220, PMC12508196.
+  *Code:* prefix construction in `extract()` in `extract_tables.py`.
+
+- **The three label vetoes were written from the rows they remove.** The
+  rate, variant and unit rules were built from the 19 flags that should not
+  have been tested and checked against the 88 that stay. They act on every row
+  in the corpus, so a measure that carries one of those words but is still a
+  whole-number score would also be refused (a modified or expanded version of
+  an instrument that sums integers, for example). No rows outside the 107 were
+  audited for this, so the size of any such miss is unknown.
+  *Code:* `RATE_RE`, `VARIANT_RE` and `UNIT_RE` in `grim_check.py`.

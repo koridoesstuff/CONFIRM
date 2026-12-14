@@ -1,0 +1,83 @@
+old run: grimmer_results_v21.csv  44 flagged
+new run: grimmer_results_v24.csv  37 flagged
+
+still flagged:     35
+newly flagged:     2
+no longer flagged: 9
+
+================================================================
+NEWLY FLAGGED - check each of these before publishing
+================================================================
+  PMC12625497
+    CGI-S
+    group 'Intervention arm', n = 189
+    mean 4.169, SD 0.870
+    n INFERRED - verify before publishing
+
+  PMC13088220
+    CAARS‐O:L (mean ± SD) - CGI‐S (mean ± SD)
+    group 'Predominant combined presentation', n = 50
+    mean 4.88, SD 0.43
+    n INFERRED - verify before publishing
+
+2 of 2 rest on an inferred sample size.
+Check the paper's own n before treating any of those as a
+finding: the n came from its percentages, which may be wrong.
+
+================================================================
+NO LONGER FLAGGED - a change retracted these; explain why
+================================================================
+  PMC12620591
+    Balance and Mobility - Mean Modified Falls Efficacy Scale (SD), score
+    group '24 Simplified Tai Chi Group', n = 45
+    mean 8.91, SD 0.46
+    n INFERRED - verify before publishing
+
+  PMC13049596
+    Expanded SPPB score, mean (SD)
+    group 'TRE', n = 34
+    mean 2.59, SD 0.36
+    n INFERRED - verify before publishing
+
+  PMC13107657
+    Cluster level - Parity – n/cluster
+    group 'Gain-framed', n = 196
+    mean 3.27, SD 0.36
+    n INFERRED - verify before publishing
+
+  PMC13194877
+    HD sessions per week
+    group 'All patients', n = 1362
+    mean 2.22, SD 0.40
+    n INFERRED - verify before publishing
+
+  PMC13194877
+    HD sessions per week
+    group 'HAHD', n = 683
+    mean 2.22, SD 0.39
+    n INFERRED - verify before publishing
+
+  PMC13194877
+    HD sessions per week
+    group 'HD', n = 679
+    mean 2.23, SD 0.41
+    n INFERRED - verify before publishing
+
+  PMC13194877
+    HDF sessions per week
+    group 'All patients', n = 1362
+    mean 0.77, SD 0.41
+    n INFERRED - verify before publishing
+
+  PMC13194877
+    HDF sessions per week
+    group 'HAHD', n = 683
+    mean 0.78, SD 0.39
+    n INFERRED - verify before publishing
+
+  PMC13194877
+    HDF sessions per week
+    group 'HD', n = 679
+    mean 0.75, SD 0.42
+    n INFERRED - verify before publishing
+

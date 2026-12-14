@@ -1,0 +1,94 @@
+verdict,variable,sampled_rows,example,pmcid,table_caption
+J,- Mean (SD),2,"mean 57.17, SD 26.25, n 198",PMC13120760,Table 1. Characteristics of the AMPLIFY-Diet trial study sample (n=349
+J,2,1,"mean 0.29, SD 0.64, n 53",PMC13369256,Table 2. Summary of metabolite concentration differences (average and
+N,"ALP, U/L",1,"mean 82.80, SD 19.10, n 5",PMC13021985,Table 1 Baseline characteristics of enrolled participants in the study
+N,ASA Classification (%) - Height (cm),1,"mean 167, SD 9, n 66",PMC12895588,Table 1 Patients characteristics
+N,ASA‐score - BMI (kg/m2) mean (SD),1,"mean 28.4, SD 4.40, n 63",PMC13169227,TABLE 1 Patient demographics. Students t‐test is used for continuous d
+N,ASMI: appendicular skeletal muscle mass index. - ASMI/(kg/m2),1,"mean 5.36, SD 1.20, n 35",PMC12530971,表 1 Comparison of part of the baseline characteristics of the study po
+N,Age,1,"mean 53.2, SD 19.2, n 10",PMC13203059,Table 1. Baseline characteristics of the study participants.
+N,Age (mean (SD); range),1,"mean 49.27, SD 10.38, n 11",PMC13378775,Table 1 Baseline characteristics of participants by intervention group
+N,Age (year),1,"mean 52.86, SD 11.66, n 36",PMC12967090,Table 1 Baseline Characteristics
+N,Age (years),2,"mean 54.6, SD 2.6, n 35",PMC12942995,Table 1 Baseline characteristics of the study participants.
+N,"Age (years), mean (SD)",1,"mean 50.9, SD 19.3, n 14",PMC12954706,Table 2. Baseline characteristics of the study population. Number of f
+N,"Age (years), mean ± SD - ​",1,"mean 56.20, SD 10.15, n 31",PMC13305639,Table 1. Demographic and Clinical Characteristics of Participants (N=3
+N,"Age in years, mean ± SD",1,"mean 8.8, SD 2.27, n 49",PMC12835256,Table 2 Baseline characteristics of the intervention and control arms
+N,"Age, years",4,"mean 15.5, SD 1.5, n 129",PMC13191423,Table 1 Baseline demographics and clinical characteristics by treatmen
+N,"Age, yr, mean ± SD",1,"mean 40.19, SD 14.57, n 32",PMC13095317,Table 2 Baseline characteristics table.
+N,"Anatomical knowledge - Anatomical knowledge test score, mean (SD)",1,"mean 6.7, SD 1.4, n 28",PMC13188371,Table 1 Baseline characteristics of the study participants
+N,Anesthesia duration (min),1,"mean 154.99, SD 32.34, n 83",PMC13007703,Table 1 Baseline Data of Research Subjects
+N,Anesthesia time (min),1,"mean 230.54, SD 105.58, n 59",PMC12948765,Table 1 Baseline Demographic and Clinical Characteristics of the Study
+N,"Annual income in HK$, n (%) - Mean dietary intake (SD), kcal/d",1,"mean 2157.2, SD 626.4, n 105",PMC12881463,Table 1 Baseline characteristics of participants
+N,Anthropometric Characteristics - Body Weight (kg),1,"mean 81.55, SD 9.49, n 56",PMC12842617,Table 2 Demographic and baseline characteristics of participants.
+N,BMI,1,"mean 21.8, SD 3.1, n 60",PMC12818863,Table 2. Comparison of baseline data of 4 groups of patients
+N,"BMI (mean kg/m2, SD)",1,"mean 24.1, SD 3.4, n 97",PMC12946272,Table 2 Baseline characteristics of the participants (n = 194)
+N,"BMI at screening, mean (SD)",1,"mean 29.6, SD 4.3, n 395",PMC12927611,Table 1. Demographics and Baseline Characteristics of Participants
+J,Baseline,1,"mean 84.0, SD 2.5, n 23",PMC13022999,Table 1. Baseline characteristics of kidney transplant recipients in t
+N,"Baseline CRP, mean ± SD",1,"mean 3.8, SD 4.4, n 14",PMC13133348,Table 1 Baseline characteristics of study participants by treatment gr
+N,Baseline Weight - Mean (SD),1,"mean 104, SD 22.4, n 201",PMC12716787,Table 1 Summary statistics of demographics and comorbidities across 3
+N,Baseline values - Basal HR (bpm),1,"mean 85.2, SD 9.3, n 81",PMC13094117,Table 1 Patient characteristics and baseline values
+N,Blood flow rate (mL/min),1,"mean 237.6, SD 19.7, n 21",PMC12656004,Table 1 Baseline characteristics.
+N,Body composition - Waist (cm),1,"mean 78.97, SD 4.87, n 15",PMC12686887,Table 1 Baseline characteristics of study participants.
+N,"Body fat (%), mean (SD)",1,"mean 40.3, SD 8.6, n 25",PMC13193670,Table 3. Participants’ baseline characteristics by randomly assigned d
+N,Body mass index (kg m−2),1,"mean 32.6, SD 2.5, n 29",PMC13400309,Table 1 Baseline characteristics
+N,Body mass index (kg/m2),1,"mean 26.5, SD 7.6, n 43",PMC13243959,TABLE 1 Baseline characteristics of study participants of the full set
+Y,CAARS‐O:L (mean ± SD) - CGI‐S (mean ± SD),1,"mean 4.63, SD 0.49, n 30",PMC13088220,TABLE 2 Baseline differences between ADHD predominant presentations.
+N,CRP [mg/L],1,"mean 1, SD 0, n 6",PMC13196652,Table 1. Baseline characteristics (mean ± sd is displayed). yGT – gamm
+N,"Cannabis use variables - Age of first use, mean (SD), y",1,"mean 16.8, SD 2.7, n 22",PMC13005007,Table 1 Participant characteristics at baseline
+Y,Clinical characteristics - CASP M (SD),1,"mean 33.62, SD 4.03, n 22",PMC12767112,Table 4 Participant demographics at baseline (n = 50) (Note: CASP = co
+N,"Co‐variates - IL‐6 day 0, pg/mL",1,"mean 309.51, SD 572.33, n 89",PMC13098044,TABLE 1 Demographic characteristics and patient outcomes of patients u
+N,Creatinine (μmol/L),1,"mean 73.6, SD 17.4, n 51",PMC13365355,TABLE 1 Baseline characteristics of participants.
+N,"Cycloplegic cylinder power, D",1,"mean -0.25, SD 0.25, n 17",PMC13384178,Table 1 Demographic and baseline characteristics of participants
+N,"DLCO (%) predicted, mean (SD)",1,"mean 70.4, SD 14.6, n 86",PMC12606507,"Table 1 Baseline demographics, clinical profile, medical history and t"
+N,Demographics - BMI (kg/m2),1,"mean 26.9, SD 3, n 35",PMC12753862,Table 1 Baseline demographics and laboratory tests.
+N,Disease duration (y),1,"mean 8.48, SD 5.99, n 33",PMC12710184,"TABLE 1 Baseline socio‐demographics, PD, BMI, smoking status, and cons"
+Y,"Diseases activity indexes, mean ± SD - BDCAF",1,"mean 2.06, SD 0.83, n 30",PMC12873173,"Table 1 Baseline demographic of the patients, including previous medic"
+N,Duration of RA—year,1,"mean 12.4, SD 10.5, n 242",PMC12823386,Table 1 Demographics and clinical characteristics of the patients at b
+?,Emotional difficulties,1,"mean 3.0, SD 2.6, n 49",PMC13017615,Table 1 Baseline characteristics overall and by group.
+N,Employment status n (%) - Current smoker,1,"mean 2, SD 8.0, n 26",PMC13257903,TABLE 6 Participant characteristics of the intermittent low‐energy die
+N,"Ethnicities, n (%) - Mean (SD) age (y)",1,"mean 54.5, SD 3.8, n 207",PMC13395265,TABLE 1 Characteristics of the study population—FAS
+J,Ethnicity,1,"mean 15, SD 75, n 100",PMC12927216,Table 2 Study population and headache characteristics
+N,Ethnicity [n (%)] - Height (m),1,"mean 179, SD 8, n 21",PMC13084570,"TABLE 2 Participant characteristics (n = 41), values are mean ± SD unl"
+N,Fasting glucose (mmol/L),1,"mean 5.4, SD 0.52, n 202",PMC13400462,Table 1 Baseline characteristics of RA patients (N = 236) according to
+N,"Gender (%) - Age, years (mean ± SD)",1,"mean 46.06, SD 12.41, n 64",PMC12830793,Table 1 Baseline characteristics of patients who underwent total parat
+N,"Gestational age, week",1,"mean 38.9, SD 0.6, n 99",PMC12859885,Table 1 Baseline demographic and clinical characteristics
+N,"Grip strength (kg), mean (SD)",1,"mean 26.0, SD 8.4, n 25",PMC13193670,Table 3. Participants’ baseline characteristics by randomly assigned d
+N,HbA1c %,1,"mean 5.3, SD 0.6, n 219",PMC13038747,"Table 1 Baseline demographic, anthropometric, laboratory, associated m"
+N,HbA1c (%),1,"mean 7.83, SD 1.00, n 45",PMC12890759,TABLE 1 Demographics and baseline characteristics.
+N,"HbA1c, %",1,"mean 7.3, SD 1.1, n 7368",PMC13084528,TABLE 1 Demographics and baseline characteristics of participants in t
+N,Height (cm),1,"mean 158.3, SD 8.2, n 11",PMC12608511,Table 1 Baseline characteristics of the participants.
+Y,"Hoehn & Yahr stage - STAI‐state, score",1,"mean 23.00, SD 11.92, n 9",PMC12491758,"TABLE 2 Sociodemographic, clinical, and psychosocial characteristics o"
+?,KSQ General Health Status score,1,"mean 56.4, SD 11.48, n 100",PMC13347716,TABLE 1 Participant demographics and baseline disease characteristics
+N,Keratinized Tissue Width (mm),1,"mean 3.00, SD 1.01, n 9",PMC13152877,Table 1 Patient-centered baseline variables comparison
+N,Kidney transplant vintage (year)1,1,"mean 11.7, SD 1.5, n 23",PMC13022999,Table 1. Baseline characteristics of kidney transplant recipients in t
+N,LDL cholesterol,1,"mean 2.4, SD 26.9, n 64",PMC13191423,Table 1 Baseline demographics and clinical characteristics by treatmen
+N,LDL‐C (mmol/L),1,"mean 2.00, SD 0.72, n 18",PMC13381724,TABLE 2 Characteristics of study participants.
+N,LVEF (%),1,"mean 59.6, SD 8.8, n 50",PMC12710246,Table 1 Baseline characteristics of patients. Definition of abbreviati
+J,Late onset Sepsis,1,"mean 30, SD 28, n 105",PMC12909620,"Table 1 Neonatal demographics by treatment group. Mean ± SD, rate and "
+N,"MRI T stage (n, %) - T0-T2",1,"mean 90, SD 96, n 95",PMC12748621,Table 1 Comparison of baseline characteristics between hypothermic and
+J,Male,1,"mean 208.72, SD 30.49, n 12",PMC12887399,Table 2 Baseline characteristics of participants by intervention group
+J,Mean,1,"mean 159, SD 92.3, n 95",PMC13180080,Table 1. Baseline Characteristics of the Intention to Treat (ITT) Subj
+J,Mean (SD),1,"mean 5.1, SD 3.1, n 85",PMC13064644,Table 1 Baseline characteristics of cases with complete primary outcom
+?,Meiboscore,1,"mean 2.50, SD 0.40, n 31",PMC12559067,Table 1 Baseline information of patients
+N,"Morbidities, n (%) - Protein intake (g/day)",1,"mean 78.2, SD 18.9, n 149",PMC13087472,Table 1 Baseline characteristics of participants of the TEAMS study.
+Y,"Neuropsychological and neuroimaging characteristics - BVMT-R, mean (SD)",1,"mean 6.23, SD 3.11, n 41",PMC12954601,Table 1. Baseline Characteristics by Treatment Group
+J,Non-smoker,1,"mean 2466, SD 32.4, n 7815",PMC12946967,"Table 1 Baseline characteristics in patients without event, and with e"
+J,Office,1,"mean 92.6, SD 11.7, n 258",PMC12582806,Table 1 Baseline demographic and clinical characteristics.
+N,PEF (liters per second),1,"mean 10.13, SD 1.9, n 10",PMC12873320,Table 1 Baseline characteristics of study participants.
+N,"PSA ± SD, ng/mL",1,"mean 12.07, SD 17.45, n 30",PMC12707780,Table 1 The demographic data of patients
+N,"Patient experience, M ± SD",1,"mean 3.695, SD 0.677, n 197",PMC12639976,Table 1 Baseline characteristics of participants randomized to the int
+N,Per-op SupraCC,1,"mean 40.21, SD 3.38, n 78",PMC12958745,Table 1 Baseline characteristics of patients
+Y,"PhGA (0–10), mean ± SD",1,"mean 3, SD 1.5, n 73",PMC12826091,Table 1 Demographical characteristics and baseline assessments stratif
+N,"Qualifying CVD event—n (%), - MI and ischaemic stroke and CAD",1,"mean 1, SD 4.2, n 26",PMC13318419,Table 1 Baseline demographic and clinical characteristics
+N,SBP (mmHg),2,"mean 137.52, SD 15.36, n 30",PMC13007452,Table 1 Demographic and baseline characteristics.
+Y,"SVAWS Threatened Score, mean (SD) (range)",1,"mean 38.2, SD 13.1, n 399",PMC12853443,Table 1 Baseline demographics of individuals enrolled in a randomised
+N,Sex - Duration of Surgery (minutes),1,"mean 61.25, SD 10.59, n 75",PMC13289533,Table 1 Baseline and Demographic Characteristics of the Study Particip
+J,Spouse/Partner,1,"mean 56.4, SD 22, n 39",PMC12818555,Table 1 Demographic Characteristics of Concerned Significant Others
+J,Sum (Missing),1,"mean 50, SD 2, n 50",PMC12632088,Table 1 Demographic of participants
+N,Systolic blood Pressure,1,"mean 166.40, SD 14.11, n 25",PMC13000276,Table 1 shows baseline systolic blood pressure and diastolic blood pre
+N,"T-score LS Total (mean, SD)",1,"mean -1.68, SD 1.15, n 97",PMC12946272,Table 2 Baseline characteristics of the participants (n = 194)
+N,Total Lesion Glycolysis,1,"mean 601.1, SD 529.1, n 141",PMC7618742,Table 1 Baseline characteristics of participants by study arm and coun
+Y,Total score,1,"mean 7.2, SD 1.5, n 501",PMC12800677,Table 1 Baseline Characteristics
+N,"Waist circumference, cm",1,"mean 93.9, SD 11.3, n 9",PMC13243983,TABLE 1 Baseline characteristic of participants in the study. Data wer
+N,Weight (kg),2,"mean 73.5, SD 14.5, n 35",PMC13128225,Table 1 Demographic data and baseline conditions
+N,"Weight (kg), mean (SD)",1,"mean 92.4, SD 14.1, n 39",PMC12817035,Table 1 Baseline characteristics of the study population.
+J,ε4+,1,"mean 699, SD 31.3, n 2467",PMC13408014,TABLE 1 Comparison of baseline characteristics for those with and with

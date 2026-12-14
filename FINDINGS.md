@@ -10,6 +10,12 @@ Papers are cited by PMCID. Same convention as `LIMITATIONS.md`.
 records), yielding 51,075 extracted rows from 3,233 papers with usable baseline
 tables. Of **590 checkable rows, 66 are flagged (11.2%)**, across 30 papers.
 
+A flag is a lead, not a finding. Each is tested against the group n in the
+table header, or an n recovered from the paper's percentages, and neither is
+guaranteed to be the n the paper analysed. In v1.5.3 the 15 new flags were
+checked by hand against their papers: 4 hold, 5 rest on an n the paper does
+not support, and 6 could not be settled (see "Changes in v1.5.3").
+
 GRIMMER, added in v1.1, tests the standard deviation on the same principle.
 It is checkable on 476 rows and flags 37 across 29 papers. No row is flagged by
 both tests, since rows whose mean already fails GRIM are excluded; 7 papers
@@ -506,8 +512,22 @@ CAARS, SDQ, ISI, Berg balance, UPDRS, MDS-UPDRS, insomnia severity) and gave
 tried and reverted: the Gastrointestinal Symptom Rating Scale, Oxford
 Happiness Questionnaire and EoG-HSS totals are item means, so the tier
 admitted six flags that cannot be right. The 15 new flags were checked for
-applicability from their labels and values; their sample sizes are inferred,
-and verifying those against the papers is [OPEN -- update when done].
+applicability from their labels and values; their sample sizes are inferred. All 15 were
+rated applicable (whole-number measures) by the author. Each was then checked
+by hand against its source paper (`audit/n_verification.csv`), asking whether
+the n is supported, whether the scale is documented as a whole-number total,
+and whether the mean or SD still fails. 4 hold (26.7%, 95% CI 10.9-52.0%), 5
+rest on an n the paper does not support (33.3%, 15.2-58.3%), and 6 could not
+be settled (40.0%, 19.8-64.3%). For the two CGI-S rows in the wrong-n group
+the true n can be derived from the paper (160 and 144, from the supplement's
+missing counts) and the flag does not fail there; for the other three wrong-n
+rows the true n is unknown, so the flag may still hold at it.
+
+The same papers carry 11 older flags that were also audited: none holds, 4
+rest on an unsupported n and 7 could not be settled. Those 11 were chosen
+because they share a paper with a new flag, so they are not a sample and give
+no rate for the older flags. The audit was done by the tool's author, with AI
+assistance for arithmetic cross-checks, and is not independent.
 
 **One new fault class.** A "mean (SE)" table was stored as mean and SD
 (PMC12855391, CGI-S, n 181, "SD" 0.05) and produced three false GRIMMER
@@ -516,7 +536,8 @@ GRIMMER; six rows moved, three of them flagged.
 
 **Results.** GRIM flags 66 of 590 checkable rows (11.2%) across 30 papers;
 GRIMMER 37 of 476 (7.8%) across 29. 7 papers carry both, and 52 carry at
-least one. 103 flags in total, down from 107: 19 removed, 15 added.
+least one. Of 230 papers with at least one tested row, 52 carry a flag (22.6%, 95% CI
+17.7-28.4%). 103 flags in total, down from 107: 19 removed, 15 added.
 
 **Verification.** `audit/oracle_check.py` 0 false flags; `audit/reverdict2.py`
 0 disagreements across 1,066 rows; `audit/sanity_check.py` 0 impossible values
@@ -526,5 +547,7 @@ verified against the source XML with 0 mismatches; `audit/smoke_test.py`
 under `up_or_down`, GRIM agrees on 590 of 590 and GRIMMER on 476 of 476;
 under strict `up`, 7 GRIM rows and 1 GRIMMER row differ, a convention
 difference. `audit/export_for_scrutiny.py` now produces the two scrutiny
-input files; run on the v1.5.2 results it reproduces the committed files
-exactly.
+input files; run on the v1.5.3 results it reproduces the committed files
+exactly (identical file hashes).
+These checks test the code against the source files and scrutiny; they do not
+test whether a flag's inferred sample size is right (see above).

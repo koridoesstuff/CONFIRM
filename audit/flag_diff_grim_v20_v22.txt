@@ -1,0 +1,155 @@
+old run: grim_results_v20.csv  63 flagged
+new run: grim_results_v22.csv  66 flagged
+
+still flagged:     53
+newly flagged:     13
+no longer flagged: 10
+
+================================================================
+NEWLY FLAGGED - check each of these before publishing
+================================================================
+  PMC12548303
+    ISI
+    group 'Placebo', n = 14
+    mean 9.92, SD 6.11
+    n INFERRED - verify before publishing
+
+  PMC12625497
+    CGI-S
+    group 'Active control arm', n = 176
+    mean 4.299, SD 0.954
+    n INFERRED - verify before publishing
+
+  PMC12767112
+    Clinical characteristics - CASP M (SD)
+    group 'EX = 28', n = 28
+    mean 33.77, SD 2.55
+    n INFERRED - verify before publishing
+
+  PMC12767112
+    Clinical characteristics - CASP M (SD)
+    group 'LPA = 22', n = 22
+    mean 33.62, SD 4.03
+    n INFERRED - verify before publishing
+
+  PMC12873173
+    Diseases activity indexes, mean ± SD - BDCAF
+    group 'Placebo group', n = 30
+    mean 2.06, SD 0.83
+    n INFERRED - verify before publishing
+
+  PMC12961822
+    UPDRS
+    group 'active group', n = 15
+    mean 38.81, SD 17.23
+    n INFERRED - verify before publishing
+
+  PMC12961822
+    UPDRS-Ⅲ
+    group 'active group', n = 15
+    mean 23.75, SD 11.80
+    n INFERRED - verify before publishing
+
+  PMC12961822
+    UPDRS-Ⅲ
+    group 'sham group', n = 15
+    mean 28.50, SD 8.42
+    n INFERRED - verify before publishing
+
+  PMC13088220
+    CAARS‐O:L (mean ± SD) - STAI state (mean ± SD)
+    group 'Predominant combined presentation', n = 50
+    mean 71.43, SD 24.72
+    n INFERRED - verify before publishing
+
+  PMC13092999
+    Anxiety at baseline: STAI scale total score (possible range, 0–60) - Mean STAI score (SD)
+    group 'Ibuprofen EXCAP', n = 22
+    mean 13.11, SD 9.31
+    n INFERRED - verify before publishing
+
+  PMC13092999
+    Anxiety at baseline: STAI scale total score (possible range, 0–60) - Mean STAI score (SD)
+    group 'Ibuprofen only', n = 21
+    mean 20.58, SD 15.35
+    n INFERRED - verify before publishing
+
+  PMC13127002
+    Berg balance scale
+    group 'UCM n (%', n = 50
+    mean 37.61, SD 10.20
+    n INFERRED - verify before publishing
+
+  PMC13161890
+    ON‐state Motor‐UPDRS
+    group 'Delayed‐start', n = 9
+    mean 30.5, SD 8.8
+    n INFERRED - verify before publishing
+
+13 of 13 rest on an inferred sample size.
+Check the paper's own n before treating any of those as a
+finding: the n came from its percentages, which may be wrong.
+
+================================================================
+NO LONGER FLAGGED - a change retracted these; explain why
+================================================================
+  PMC12508196
+    Comorbidity or primary kidney disease, number - Ultrafiltration of the studied hemodialysis session, L
+    group 'Control group', n = 7
+    mean 2.13, SD 1.02
+    n INFERRED - verify before publishing
+
+  PMC12508196
+    Comorbidity or primary kidney disease, number - Ultrafiltration of the studied hemodialysis session, L
+    group 'EECP group', n = 7
+    mean 2.35, SD 0.94
+    n INFERRED - verify before publishing
+
+  PMC12508196
+    Comorbidity or primary kidney disease, number - Ultrafiltration of the studied hemodialysis session, L
+    group 'Total', n = 14
+    mean 2.24, SD 0.92
+    n INFERRED - verify before publishing
+
+  PMC12620591
+    Balance and Mobility - Mean Modified Falls Efficacy Scale (SD), score
+    group 'Basic Tai Chi + Roliball Demonstration Group', n = 45
+    mean 8.97, SD 0.48
+    n INFERRED - verify before publishing
+
+  PMC12620591
+    Balance and Mobility - Mean Modified Falls Efficacy Scale (SD), score
+    group 'Basic Tai Chi Group', n = 45
+    mean 8.94, SD 0.44
+    n INFERRED - verify before publishing
+
+  PMC12885348
+    Cigarettes per day, n
+    group 'High DEP', n = 24
+    mean 2.01, SD 1.49
+    n INFERRED - verify before publishing
+
+  PMC12885348
+    Cigarettes per day, n
+    group 'Low DEP', n = 37
+    mean 1.82, SD 1.11
+    n INFERRED - verify before publishing
+
+  PMC13049596
+    Expanded SPPB score, mean (SD)
+    group 'CR', n = 22
+    mean 2.58, SD 0.35
+    n INFERRED - verify before publishing
+
+  PMC13049596
+    Expanded SPPB score, mean (SD)
+    group 'Overall', n = 90
+    mean 2.55, SD 0.34
+    n INFERRED - verify before publishing
+
+  PMC13049596
+    Expanded SPPB score, mean (SD)
+    group 'RCR', n = 34
+    mean 2.49, SD 0.31
+    n INFERRED - verify before publishing
+

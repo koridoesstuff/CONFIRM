@@ -1,0 +1,65 @@
+verdict,variable,flags,example,pmcid,table_caption
+Y,"APACHE II score, mean ± SD",2,"mean 18.35, SD 4.96, n 44",PMC12625294,Table 1 Baseline characteristics of patients
+Y,AUDIT,1,"mean 7.29, SD 6.38, n 47",PMC12638037,Table 1. Demographic and clinical description of the sample at baselin
+Y,Apgar score,2,"mean 9.05, SD 0.117, n 57",PMC12626037,Table 1 Baseline Information of the mITT Analysis Set
+Y,BDI-II,2,"mean 36.532, SD 12.024, n 189",PMC12625497,Table 1 Baseline characteristics and outcome of participants
+N,"Balance and Mobility - Mean Modified Falls Efficacy Scale (SD), score",3,"mean 8.97, SD 0.48, n 45",PMC12620591,Table 1 Baseline Characteristics of Participants
+Y,"Baseline BDI score, mean ± SD",2,"mean 43.13, SD 7.14, n 19",PMC13097662,Table 1 Baseline demographic and clinical characteristics of participa
+Y,"Baseline ESS, mean ± SD",1,"mean 6.11, SD 1.10, n 50",PMC12638673,Table 1. Contrast of Demographic Data for Both Treatment Groups.
+Y,"Baseline measures - PHQ-9, mean (SD)",1,"mean 9.38, SD 3.80, n 44",PMC13370186,Table 2. Demographics of included participants Table 2. long descripti
+Y,Beck depression inventory (0-63),2,"mean 10.60, SD 8.10, n 17",PMC12971020,Table 2 Sociodemographic characteristics and clinical variables of par
+Y,CAARS‐O:L (mean ± SD) - BDI‐II (mean ± SD),2,"mean 14.31, SD 8.65, n 30",PMC13088220,TABLE 2 Baseline differences between ADHD predominant presentations.
+Y,CESD,1,"mean 7.66, SD 5.93, n 45",PMC12967479,TABLE 1 Baseline characteristics by group (N = 89).
+Y,"Charlson Comorbidity Index (CCI),",2,"mean 3.31, SD 0.47, n 25",PMC12799615,Table 1 Demographic and clinical characteristics of participants by st
+N,"Cigarettes per day, n",2,"mean 2.01, SD 1.49, n 24",PMC12885348,"Table 1. Sociodemographic, clinical, and baseline characteristic of th"
+Y,"Clinical Assessments - Mean Fugl-Meyer, Total Score /66 (SD)",2,"mean 48.96, SD 13.77, n 12",PMC12690791,"Table 1 Participant demographics, training duration, baseline clinical"
+Y,"Clinical characteristics - APACHE II score (mean, SD)",3,"mean 18.41, SD 7.97, n 13",PMC13296589,TABLE 3 Participant characteristics at baseline.
+Y,"Clinical characteristics - Charlson Comorbidity Index score (mean, SD)",4,"mean 2.21, SD 1.25, n 36",PMC13296589,TABLE 3 Participant characteristics at baseline.
+N,Cluster level - Parity – n/cluster,1,"mean 3.27, SD 0.36, n 196",PMC13107657,Table 1 Baseline characteristics of participants and clusters in study
+N,"Comorbidity or primary kidney disease, number - Ultrafiltration of the studied hemodialysis session, L",3,"mean 2.35, SD 0.94, n 7",PMC12508196,Table 1 Baseline characteristics of the included subjects. Categorical
+Y,Co‐variates - APACHE III,3,"mean 89.23, SD 27.63, n 89",PMC13098044,TABLE 1 Demographic characteristics and patient outcomes of patients u
+Y,Depression at baseline: CESD - Mean CESD score (SD),2,"mean 14.35, SD 8.29, n 21",PMC13092999,TABLE 1 Baseline characteristics (N = 86).
+Y,"Ethnicity - Day 7 MADRS, Mean (SD)",1,"mean 15.57, SD 21.3, n 12",PMC13389161,Table 1 Demographics and Clinical Characteristics.
+N,"Expanded SPPB score, mean (SD)",4,"mean 2.55, SD 0.34, n 90",PMC13049596,Table 1 Participant characteristics at baseline overall and by interve
+Y,Fagerström test for nicotine dependence (mean (SD)),1,"mean 3.72, SD 1.61, n 44",PMC12706908,Table 1 Baseline participant characteristics displayed by study arm
+Y,Falls in the Last 12 Months,1,"mean 1.36, SD 0.67, n 45",PMC12967479,TABLE 1 Baseline characteristics by group (N = 89).
+Y,First minute Apgar score (Mean ± SD),1,"mean 6.55, SD 0.68, n 20",PMC13212927,Table 1 Comparing the demographic characteristics of the research grou
+Y,GAD-7,1,"mean 11.12, SD 4.77, n 47",PMC12638037,Table 1. Demographic and clinical description of the sample at baselin
+Y,GAD-7 T1,1,"mean 2.50, SD 1.47, n 17",PMC12660629,Table 2 Results of difference tests for demographics and psychological
+Y,"GAD-7 score, mean ± SD",1,"mean 6.41, SD 2.70, n 17",PMC12979596,Table 1 Demographic and clinical characteristics of the participants.
+Y,HAMA,2,"mean 11.63, SD 7.21, n 15",PMC12961822,"Table 1 Baseline demographic, clinical, and qEEG measures of subjects "
+Y,HAMD,2,"mean 13.19, SD 7.12, n 15",PMC12961822,"Table 1 Baseline demographic, clinical, and qEEG measures of subjects "
+N,HD sessions per week,3,"mean 2.22, SD 0.40, n 1362",PMC13194877,Table 1 Baseline characteristics
+N,HDF sessions per week,3,"mean 0.77, SD 0.41, n 1362",PMC13194877,Table 1 Baseline characteristics
+Y,MADRS,2,"mean 31.188, SD 8.604, n 189",PMC12625497,Table 1 Baseline characteristics and outcome of participants
+Y,"MDS-UPDRS subscores, lower score is better: - Leg bradykinesia and rigidity items",1,"mean 12.16, SD 3.1, n 6",PMC12960713,Table 1 Baseline characteristics of the MicroBurst and sham group of t
+Y,MMSE,2,"mean 29.3, SD 1.1, n 3",PMC13195608,Table 1 Demographic and baseline characteristics.
+Y,MMSE (scores),3,"mean 24.50, SD 2.00, n 28",PMC12815704,Table 1 Baseline characteristics of participants.
+Y,MMSE-K (score),2,"mean 21.07, SD 0.66, n 14",PMC13019995,Table 1 Participant Demographic and Clinical Characteristics at Baseli
+Y,Mean number of absolved training sessions,1,"mean 7.41, SD 2.34, n 42",PMC13035900,Table 1 Baseline characteristics and training adherence.
+Y,MoCA score,1,"mean 23.70, SD 2.80, n 36",PMC12690248,Table 2. Baseline characteristics of older adults between intervention
+Y,"MoCA, mean (SD)",1,"mean 26.13, SD 1.48, n 15",PMC12961786,Table 2 Demographics and baseline clinical characteristics
+Y,MoCA-K 3,1,"mean 21.35, SD 1.67, n 20",PMC13259436,Table 1 General characteristics of subjects.
+Y,"NEO-FFI-3 (m, sd) - MADRS-S (m, sd)",1,"mean 22.40, SD 3.87, n 10",PMC13328705,Table 1 Baseline demographic data on clinical AN sample (n = 40) prese
+Y,NIHSS(SD),2,"mean 3.43, SD 2.55, n 30",PMC13239543,"TABLE 1 Demographics, clinical variables of study participants."
+Y,"NIHSS, mean (SD)",1,"mean 4.57, SD 2.41, n 15",PMC12961786,Table 2 Demographics and baseline clinical characteristics
+Y,No. of arteries embolized,1,"mean 3.79, SD 1.67, n 29",PMC13341897,Table 1 Baseline characteristics
+Y,"Number of ankle sprains, times",1,"mean 2.9, SD 1.14, n 15",PMC13342635,Table 1 Demographic characteristics of the participants (n = 30).
+Y,Number of hemorrhoids,1,"mean 4.10, SD 1.61, n 30",PMC12908747,Table 1 Baseline demographic and clinical characteristics of the study
+Y,Number of hospitalizations,3,"mean 1.346, SD 1.489, n 28",PMC13393941,Table 1 Baseline characteristics of the participants
+Y,"Outcome measures (mean, SD) - GAD‐7",1,"mean 3.77, SD 2.00, n 13",PMC13296589,TABLE 3 Participant characteristics at baseline.
+Y,"Outcome measures (mean, SD) - SPPB",1,"mean 8.75, SD 1.55, n 12",PMC13296589,TABLE 3 Participant characteristics at baseline.
+Y,PHQ-9 T1,2,"mean 11.15, SD 4.30, n 32",PMC12660629,Table 2 Results of difference tests for demographics and psychological
+Y,PHQ-9 T2,1,"mean 5.84, SD 4.58, n 34",PMC12660629,Table 2 Results of difference tests for demographics and psychological
+Y,PSQI,1,"mean 4.06, SD 0.30, n 47",PMC12578800,Table 1 Demographic data and shock intensity.
+Y,Parity,1,"mean 0.30, SD 0.60, n 20",PMC12767065,Table 1 Comparison of demographic characteristics of Group 1 and Group
+Y,Parity (number),2,"mean 1.6, SD 0.3, n 50",PMC12625285,Table 1 Comparison of patient characteristics before the intervention
+Y,"Preoperative PHQ-9 score (pts),mean ± SD",1,"mean 6.71, SD 1.06, n 42",PMC12690915,Table 2 Demographic and perioperative characteristics of patients by g
+Y,Race - Charlson Comorbidity Index (a.u.),1,"mean 0.7, SD 0.93, n 25",PMC12747504,Table 1. Demographic and baseline characteristics; mean (SDs) or numbe
+Y,SHAPS,1,"mean 2.31, SD 3.11, n 24",PMC12885348,"Table 1. Sociodemographic, clinical, and baseline characteristic of th"
+Y,SOFA score,2,"mean 7.52, SD 1.24, n 70",PMC12977691,Table 1 Baseline Information
+Y,SOFA score (SD),1,"mean 12.18, SD 2.28, n 40",PMC12590661,Table 1 Characteristics of participants
+Y,"SOFA score, mean ± SD",2,"mean 8.19, SD 2.12, n 44",PMC12625294,Table 1 Baseline characteristics of patients
+Y,SPPB (0-12 points),1,"mean 7.67, SD 1.82, n 12",PMC12887399,Table 2 Baseline characteristics of participants by intervention group
+Y,Sex - Charlson index,2,"mean 1.5, SD 0.1, n 105",PMC12968357,TABLE 1 Baseline characteristics of participants.
+Y,The number of additional drugs,1,"mean 0.24, SD 0.44, n 34",PMC12516828,Table 1 Demographic characteristics and clinical data of three group

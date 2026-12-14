@@ -1,0 +1,23 @@
+verdict,variable,flags,example,pmcid,table_caption
+Y,"Anxiety at baseline: STAI scale total score (possible range, 0–60) - Mean STAI score (SD)",2,"mean 13.11, SD 9.31, n 22",PMC13092999,TABLE 1 Baseline characteristics (N = 86).
+Y,Baseline test score(training block 1),1,"mean 49.69, SD 19.73, n 12",PMC12557966,Table 1 Baseline characteristics
+Y,Berg balance scale,1,"mean 37.61, SD 10.20, n 50",PMC13127002,Table 1 Participant characteristics of home care services recipients (
+Y,"Burnout, mean (SD) - Total score",1,"mean 63.01, SD 17.57, n 62",PMC13331328,Table 2. Homogeneity of demographic and study variables between the gr
+Y,CAARS‐O:L (mean ± SD) - CGI‐S (mean ± SD),1,"mean 4.88, SD 0.43, n 50",PMC13088220,TABLE 2 Baseline differences between ADHD predominant presentations.
+Y,CAARS‐O:L (mean ± SD) - STAI state (mean ± SD),1,"mean 71.43, SD 24.72, n 50",PMC13088220,TABLE 2 Baseline differences between ADHD predominant presentations.
+Y,CGI-S,2,"mean 4.299, SD 0.954, n 176",PMC12625497,Table 1 Baseline characteristics and outcome of participants
+Y,Clinical characteristics - CASP M (SD),2,"mean 33.77, SD 2.55, n 28",PMC12767112,Table 4 Participant demographics at baseline (n = 50) (Note: CASP = co
+Y,CogTel total score,2,"mean 40.16, SD 7.05, n 29",PMC13269919,Table 1 Sociodemographic information and task performance (mean ± stan
+Y,"Diseases activity indexes, mean ± SD - BDCAF",1,"mean 2.06, SD 0.83, n 30",PMC12873173,"Table 1 Baseline demographic of the patients, including previous medic"
+N,EoG-HSS total score,3,"mean 0.39, SD 0.14, n 20",PMC13308152,Table 1 . Selected Demographic and Clinical Characteristics of Patient
+Y,"FACT-B total score, mean (SD)",2,"mean 86.81, SD 18.83, n 24",PMC13308909,Table 5. Baseline characteristics of the participants.
+Y,"FACT-G total score, mean (SD)",2,"mean 65.31, SD 14.57, n 24",PMC13308909,Table 5. Baseline characteristics of the participants.
+Y,GDS,3,"mean 1.42, SD 0.24, n 33",PMC13067679,Table 1 Baseline characteristics of the intervention group
+N,GSRS total score,2,"mean 2.22, SD 0.67, n 43",PMC13243959,TABLE 1 Baseline characteristics of study participants of the full set
+Y,ISI,1,"mean 9.92, SD 6.11, n 14",PMC12548303,TABLE 1 Baseline characteristics.
+Y,ON‐state Motor‐UPDRS,1,"mean 30.5, SD 8.8, n 9",PMC13161890,TABLE 1 Modafinil study Demographics and baseline assessments.
+N,Oxford Happiness Questionnaire (OHQ) - • OHQ total score,1,"mean 2.24, SD 0.62, n 47",PMC12973907,Table 1 Baseline demographic and clinical characteristics of participa
+Y,"PANSS scores at screening, mean (SE) - CGI-S score at screening, mean (SE)",3,"mean 3.7, SD 0.05, n 181",PMC12855391,Table 1 RISE demographics and baseline disease characteristics (ITT po
+Y,Patient‐reported outcome - WOMAC total score,1,"mean 40.21, SD 17.71, n 30",PMC12834700,TABLE 1 Demographics and baseline characteristics of participants. Bet
+Y,UPDRS,1,"mean 38.81, SD 17.23, n 15",PMC12961822,"Table 1 Baseline demographic, clinical, and qEEG measures of subjects "
+Y,UPDRS-Ⅲ,2,"mean 23.75, SD 11.80, n 15",PMC12961822,"Table 1 Baseline demographic, clinical, and qEEG measures of subjects "
